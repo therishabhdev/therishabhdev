@@ -1,24 +1,6 @@
 ## Hi there 👋
 
-<!--
-**therishabhdev/therishabhdev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
-
-
-
-
-
+\<!-- \*\*therishabhdev/therishabhdev\*\* is a ✨ \_special\_ ✨ repository because its \`README.md\` (this file) appears on your GitHub profile.  Here are some ideas to get you started:  - 🔭 I’m currently working on ... - 🌱 I’m currently learning ... - 👯 I’m looking to collaborate on ... - 🤔 I’m looking for help with ... - 💬 Ask me about ... - 📫 How to reach me: ... - 😄 Pronouns: ... - ⚡ Fun fact: ... -->
 
 <div align="center">
 
@@ -50,79 +32,29 @@ I believe in learning by building, solving problems, and improving every day.
 - Improving problem-solving and debugging skills.
 - Learning Git and GitHub workflows.
 
-
-
-
 ## 🛠️ Technologies & Tools
 
-<!-- TECH-STACK:START -->
-### Frontend Development
+<!-- TECH-STACK\:START -->
 
-![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white)
+### Frontend Development
 
 ### Development Tools
 
 *Development tools will appear here automatically.*
-<!-- TECH-STACK:END -->
 
-
-
-
-
-
-
+<!-- TECH-STACK\:END -->
 
 ---
-
-
 
 ## 🚀 Featured Projects
 
 Here are some of my selected frontend development projects.
 
-<!-- FEATURED-PROJECTS:START -->
-### 🚀 Featured Projects
+<!-- FEATURED-PROJECTS\:START -->
 
-| Project | Description | Technologies |
-|:--|:--|:--|
-| **todo-list-app** | No description provided | ![JavaScript badge](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000) ![CSS badge](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=FFFFFF) ![HTML badge](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=FFFFFF) |
+<div align="center">   <img src="./featured-projects.svg" width="100%" alt="Featured Projects and Explore Project Repositories" /> </div>
 
----
-
-### 🔗 Explore Project Repositories
-
-| Project | Description | Technologies |
-|:--|:--|:--|
-| [**todo-list-app**](https://github.com/therishabhdev/todo-list-app) | No description provided | ![JavaScript badge](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000) ![CSS badge](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=FFFFFF) ![HTML badge](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=FFFFFF) |
-
-<!-- FEATURED-PROJECTS:END -->
-
-
-
-
-
-
-
-
-
-<!-- 
-## 🚀 Featured Projects
-
-Here are some projects I am planning to build and showcase as I grow my frontend development skills.
-
-| Project | Description | Technologies |
-|---|---|---|
-| Calculator App | Perform basic mathematical calculations. | HTML, CSS, JavaScript |
-| To-Do Application | Manage and organize daily tasks. | HTML, CSS, JavaScript |
-| Personal Portfolio | Showcase my developer profile and projects. | HTML, CSS, JavaScript |
-| Weather Application | Display weather information using an API. | JavaScript, API |
-| React Task Manager | Manage tasks using React components and state. | React, Tailwind CSS |
-
-> Project links will be added as I complete and publish each project.
-
- -->
+<!-- FEATURED-PROJECTS\:END -->
 
 ---
 
@@ -130,70 +62,31 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 <div align="center">
 
-[![Rishabh's GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev&theme=react-dark&hide_border=true&area=true)](https://github.com/therishabhdev)
+<img src="[https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev&theme=react-dark&hide_border=true&area=true](https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev\&theme=react-dark\&hide_border=true\&area=true)" width="100%" alt="GitHub Activity Graph" />
 
 </div>
-
-
-
-
 
 ---
 
 ## 📊 GitHub Statistics
 
-<p align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=therishabhdev&show_icons=true&theme=react&hide_border=true&rank_icon=github" width="100%" alt="GitHub Statistics" />
-</p>
+<p align="center">   <img src="[https://github-stats-extended.vercel.app/api?username=therishabhdev&show_icons=true&theme=react&hide_border=true&rank_icon=github](https://github-stats-extended.vercel.app/api?username=therishabhdev\&show_icons=true\&theme=react\&hide_border=true\&rank_icon=github)" width="100%" alt="GitHub Statistics" /> </p>
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=therishabhdev&theme=react&hide_border=true" width="100%" alt="GitHub Streak" />
-</p>
-
-
-
-
-
-
-
-
-
+<p align="center">   <img src="[https://streak-stats.demolab.com?user=therishabhdev&theme=react&hide_border=true](https://streak-stats.demolab.com?user=therishabhdev\&theme=react\&hide_border=true)" width="100%" alt="GitHub Streak" /> </p>
 
 ---
 
 ## 💻 Most Used Languages
 
-<p align="center">
-  <img
-    src="./most-used-languages.svg"
-    width="100%"
-    alt="Most Used Languages"
-  />
-</p>
-
-
-
-
-
+<p align="center">   <img     src="./most-used-languages.svg"     width="100%"     alt="Most Used Languages"   /> </p>
 
 ---
 
 ## ⏱️ Weekly Development Breakdown
 
-<!--START_SECTION:waka-->
+<!--START_SECTION\:waka-->
 
-<!--END_SECTION:waka-->
-
-
-
-
-
-
-
-
-
-
-
+<!--END_SECTION\:waka-->
 
 ---
 
@@ -201,21 +94,11 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 I plan to share technical articles, programming concepts, project experiences, and lessons from my developer journey here.
 
-<!-- BLOG-POST-LIST:START -->
+<!-- BLOG-POST-LIST\:START -->
+
 - Blog articles coming soon!
-<!-- BLOG-POST-LIST:END -->
 
-
-
-
-
-
-
-
-
-
-
-
+<!-- BLOG-POST-LIST\:END -->
 
 ---
 
@@ -243,28 +126,16 @@ I believe that becoming a developer is a continuous journey of learning, experim
 
 **Learn with curiosity. Build with purpose. Improve every day.**
 
-
-
-
-
-
-
-
-
-
-
-
 ---
 
 ## 🤝 Connect With Me
 
 <p align="center">
 
-<a href="https://github.com/therishabhdev">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+<a href="[https://github.com/therishabhdev](https://github.com/therishabhdev)">
+&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
 </a>
 
 </p>
 
 I'm looking forward to connecting with fellow developers, learning from the community, and collaborating on meaningful projects.
-
