@@ -63,6 +63,35 @@ I believe in learning by building, solving problems, and improving every day.
 
 <!-- TECH-STACK:END -->
 
+
+
+
+
+
+
+
+---
+
+## 🚀 Featured Projects
+
+Here are some of my selected frontend development projects.
+
+<!-- FEATURED-PROJECTS:START -->
+*Featured projects will be displayed here automatically.*
+<!-- FEATURED-PROJECTS:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
 ## 🚀 Featured Projects
 
 Here are some projects I am planning to build and showcase as I grow my frontend development skills.
@@ -77,7 +106,7 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 > Project links will be added as I complete and publish each project.
 
-
+ -->
 
 ---
 
