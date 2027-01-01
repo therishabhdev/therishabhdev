@@ -52,8 +52,12 @@ def collect_languages():
     repos = github_request(url)
 
     for repo in repos:
-        if repo.get("fork") or repo.get("archived"):
-            continue
+    if (
+        repo.get("fork")
+        or repo.get("archived")
+        or repo.get("name") == USERNAME
+    ):
+        continue
 
         languages_url = repo.get("languages_url")
         if not languages_url:
