@@ -77,7 +77,7 @@ I believe in learning by building, solving problems, and improving every day.
 Here are some of my selected frontend development projects.
 
 <!-- FEATURED-PROJECTS:START -->
-*Featured projects will be displayed here automatically.*
+*No featured projects yet. Check back soon!*
 <!-- FEATURED-PROJECTS:END -->
 
 
