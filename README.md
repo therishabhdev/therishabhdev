@@ -83,9 +83,8 @@ I believe in learning by building, solving problems, and improving every day.
 Here are some of my selected frontend development projects.
 
 <!-- FEATURED-PROJECTS:START -->
-| Project | Description | Primary Language |
-|---|---|---|
-| [todo-list-app](https://github.com/therishabhdev/todo-list-app) | No description | JavaScript |
+![Featured Projects](./featured-projects.svg)
+
 <!-- FEATURED-PROJECTS:END -->
 
 
