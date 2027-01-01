@@ -87,7 +87,10 @@ Here are some of my selected frontend development projects.
 
 ### 🔗 Explore Project Repositories
 
-No featured projects yet. Add the `featured` topic to a public repository to display it here.
+<table width="100%" border="0" cellpadding="12" cellspacing="0">
+<tr bgcolor="#10172D"><th align="left"><font color="#FFFFFF">Project</font></th><th align="left"><font color="#FFFFFF">Description</font></th><th align="left"><font color="#FFFFFF">Primary Languages</font></th></tr>
+<tr bgcolor="#17213A"><td valign="middle"><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td valign="middle">No description provided</td><td valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
+</table>
 
 <!-- FEATURED-PROJECTS:END -->
 
