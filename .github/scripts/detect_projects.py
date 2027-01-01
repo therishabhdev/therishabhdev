@@ -62,6 +62,32 @@ row_height = 76
 padding = 28
 height = header_height + max(len(projects), 1) * row_height + padding
 
+def get_project_languages(project):
+    owner = project["owner"]["login"]
+    repo = project["name"]
+
+    url = f"https://api.github.com/repos/{owner}/{repo}/languages"
+
+    request = urllib.request.Request(url, headers=headers)
+
+    try:
+        with urllib.request.urlopen(request) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+        # Sort languages by the amount of code detected
+        return [
+            language
+            for language, size in sorted(
+                data.items(),
+                key=lambda item: item[1],
+                reverse=True
+            )
+        ]
+
+    except Exception as error:
+        print(f"Could not detect languages for {repo}: {error}")
+        return []
+
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" '
     f'width="{width}" height="{height}" '
@@ -74,7 +100,7 @@ parts = [
 
     svg_text(36, 47, "PROJECT", 16, "#FFFFFF", "700"),
     svg_text(320, 47, "DESCRIPTION", 16, "#FFFFFF", "700"),
-    svg_text(830, 47, "LANGUAGE", 16, "#FFFFFF", "700")
+    svg_text(760, 47, "LANGUAGES", 16, "#FFFFFF", "700")
 ]
 
 if projects:
@@ -90,25 +116,51 @@ if projects:
 
         name = shorten(project.get("name"), 25)
         description = shorten(project.get("description"), 55)
-        language = project.get("language") or "Other"
 
-        parts.append(svg_text(
-            36, y + 40, name, 17, "#315BFF", "700"
-        ))
+languages = get_project_languages(project)
 
-        parts.append(svg_text(
-            320, y + 40, description, 14, "#374151"
-        ))
+# Show up to three detected languages
+languages = languages[:3] or ["Other"]
 
-        parts.append(
-            f'<rect x="820" y="{y + 17}" width="145" height="34" '
-            f'rx="17" fill="#DDD6FE"/>'
-        )
+language_colors = {
+    "HTML": "#E34F26",
+    "CSS": "#1572B6",
+    "JavaScript": "#F7DF1E",
+    "TypeScript": "#3178C6",
+    "Python": "#3776AB",
+    "Java": "#ED8B00"
+}
 
-        parts.append(svg_text(
-            892, y + 39, shorten(language, 16),
-            13, "#5B21B6", "700"
-        ))
+badge_x = 760
+
+for language in languages:
+    badge_width = max(65, len(language) * 8 + 20)
+
+    color = language_colors.get(language, "#DDD6FE")
+
+    text_color = "#111827" if language == "JavaScript" else "#FFFFFF"
+
+    parts.append(
+        f'<rect x="{badge_x}" y="{y + 17}" '
+        f'width="{badge_width}" height="34" '
+        f'rx="17" fill="{color}"/>'
+    )
+
+    parts.append(svg_text(
+        badge_x + badge_width / 2,
+        y + 39,
+        language,
+        12,
+        text_color,
+        "700"
+    ).replace(
+        'x="',
+        'text-anchor="middle" x="',
+        1
+    ))
+
+    badge_x += badge_width + 8
+
 
 else:
     parts.append(svg_text(
