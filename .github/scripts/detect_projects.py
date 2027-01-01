@@ -93,21 +93,24 @@ def get_project_languages(project):
         return []
 
 
+
 def create_language_badge(language):
 
     color = language_colors.get(language, "64748B")
 
-    encoded_language = urllib.parse.quote(language)
+    encoded_language = urllib.parse.quote(
+        language,
+        safe=""
+    )
 
     badge_url = (
-        "https://img.shields.io/badge/"
-        f"?label={encoded_language}"
-        f"&message={encoded_language}"
-        f"&color={color}"
-        "&style=flat-square"
+        f"https://img.shields.io/badge/"
+        f"{encoded_language}-{color}"
+        "?style=flat-square"
     )
 
     return f"![{language}]({badge_url})"
+
 
 
 # Generate Markdown table rows
