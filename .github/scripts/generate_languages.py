@@ -6,11 +6,14 @@ import urllib.error
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-# GitHub profile
+# -----------------------------------------
+# GitHub Profile Configuration
+# -----------------------------------------
+
 USERNAME = "therishabhdev"
 OUTPUT_FILE = "most-used-languages.svg"
 
-# RishabhDev profile colours
+# RishabhDev Academy colours
 BACKGROUND = "#10172D"
 CARD = "#17213A"
 BLUE = "#315BFF"
@@ -76,7 +79,14 @@ def collect_languages():
             f"?type=owner&per_page=100&page={page}"
         )
 
-        repos = github_request(url)
+        try:
+            repos = github_request(url)
+
+        except (urllib.error.URLError, ValueError) as error:
+
+            raise RuntimeError(
+                f"Could not fetch repositories: {error}"
+            ) from error
 
         if not repos:
             break
@@ -143,11 +153,16 @@ def create_svg(languages):
             "No language data found in public repositories."
         )
 
+    # Show top six languages
+    top_languages = languages[:6]
+
+    # Calculate total bytes of displayed languages
     total = sum(
-        size for _, size in languages
+        size for _, size in top_languages
     )
 
-    top_languages = languages[:6]
+    if total <= 0:
+        raise RuntimeError("Invalid language statistics.")
 
     parts = []
 
@@ -212,9 +227,7 @@ def create_svg(languages):
     # Language distribution bar
     x = 55
 
-    parts.append(
-        '<g clip-path="url(#barClip)">'
-    )
+    parts.append('<g clip-path="url(#barClip)">')
 
     for index, (language, size) in enumerate(top_languages):
 
@@ -293,13 +306,9 @@ def create_svg(languages):
         encoding="utf-8"
     ) as file:
 
-        file.write(
-            "\n".join(parts)
-        )
+        file.write("\n".join(parts))
 
-    print(
-        f"Successfully generated {OUTPUT_FILE}"
-    )
+    print(f"\nSuccessfully generated {OUTPUT_FILE}")
 
 
 # -----------------------------------------
