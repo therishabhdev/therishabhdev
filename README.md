@@ -87,7 +87,7 @@ Here are some of my selected frontend development projects.
 
 ### 🔗 Explore Project Repositories
 
-No featured projects found yet.
+No featured projects yet. Add the `featured` topic to a public repository to display it here.
 
 <!-- FEATURED-PROJECTS:END -->
 
