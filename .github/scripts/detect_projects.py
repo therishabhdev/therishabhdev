@@ -23,28 +23,33 @@ HEADERS = {
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
-LANGUAGE_COLORS = {
-    "HTML": "E34F26",
-    "CSS": "1572B6",
-    "JavaScript": "F7DF1E",
-    "TypeScript": "3178C6",
-    "Python": "3776AB",
-    "Java": "ED8B00",
-    "React": "61DAFB",
-    "Vue": "4FC08D",
-    "PHP": "777BB4",
-    "C": "A8B9CC",
-    "C++": "00599C",
-    "C#": "239120",
-    "Shell": "89E051",
-    "Go": "00ADD8",
-    "Ruby": "CC342D",
-    "Other": "8B8B8B"
+
+# -----------------------------------------
+# 2. Technology Logo Configuration
+# -----------------------------------------
+
+LANGUAGE_LOGOS = {
+    "HTML": "html5/html5-original.svg",
+    "CSS": "css3/css3-original.svg",
+    "JavaScript": "javascript/javascript-original.svg",
+    "TypeScript": "typescript/typescript-original.svg",
+    "Python": "python/python-original.svg",
+    "Java": "java/java-original.svg",
+    "PHP": "php/php-original.svg",
+    "C": "c/c-original.svg",
+    "C++": "cplusplus/cplusplus-original.svg",
+    "C#": "csharp/csharp-original.svg",
+    "Shell": "bash/bash-original.svg",
+    "Go": "go/go-original.svg",
+    "Ruby": "ruby/ruby-original.svg",
+    "Rust": "rust/rust-original.svg",
+    "Kotlin": "kotlin/kotlin-original.svg",
+    "Swift": "swift/swift-original.svg"
 }
 
 
 # -----------------------------------------
-# 2. GitHub API Request
+# 3. GitHub API Request
 # -----------------------------------------
 
 def github_request(url):
@@ -92,7 +97,7 @@ def github_request(url):
 
 
 # -----------------------------------------
-# 3. Detect Featured Repositories
+# 4. Detect Featured Repositories
 # -----------------------------------------
 
 def get_featured_projects():
@@ -140,7 +145,7 @@ def get_featured_projects():
 
 
 # -----------------------------------------
-# 4. Detect Repository Languages
+# 5. Detect Repository Languages
 # -----------------------------------------
 
 def get_project_languages(project):
@@ -183,7 +188,7 @@ def get_project_languages(project):
 
 
 # -----------------------------------------
-# 5. Prepare Project Data
+# 6. Prepare Project Data
 # -----------------------------------------
 
 def prepare_projects(projects):
@@ -198,7 +203,7 @@ def prepare_projects(projects):
 
 
 # -----------------------------------------
-# 6. Helper Functions
+# 7. Helper Functions
 # -----------------------------------------
 
 def shorten(value, limit):
@@ -215,53 +220,81 @@ def shorten(value, limit):
 
 
 # -----------------------------------------
-# 7. Generate Language Badges
+# 8. Generate Technology Logo Cards
 # -----------------------------------------
 
 def language_badges(languages):
 
     if not languages:
 
-        languages = ["Other"]
+        return "No languages detected"
 
-    badges = []
+    cards = []
 
     for language in languages:
 
-        color = LANGUAGE_COLORS.get(
+        logo_path = LANGUAGE_LOGOS.get(language)
+
+        if not logo_path:
+
+            continue
+
+        logo_url = (
+            "https://cdn.jsdelivr.net/gh/devicons/"
+            "devicon/icons/"
+            + logo_path
+        )
+
+        safe_language = html.escape(
             language,
-            "8B8B8B"
+            quote=True
         )
 
-        encoded_language = urllib.parse.quote(
-            language,
-            safe=""
+        card = (
+            '<td bgcolor="#FFFFFF" '
+            'align="center" '
+            'valign="middle" '
+            'width="76" '
+            'height="76" '
+            'style="padding:7px;">'
+
+            f'<img src="{logo_url}" '
+            f'alt="{safe_language} logo" '
+            'width="30" height="30" />'
+
+            '<br/>'
+
+            f'<strong><font color="#17213A">'
+            f'{safe_language}'
+            '</font></strong>'
+
+            '</td>'
         )
 
-        badge_url = (
-            f"https://img.shields.io/badge/"
-            f"{encoded_language}-{color}"
-            "?style=for-the-badge"
-        )
+        cards.append(card)
 
-        badges.append(
-            f'<img src="{badge_url}" '
-            f'alt="{html.escape(language, quote=True)}" '
-            f'height="22" />'
-        )
+    if not cards:
 
-    return " ".join(badges)
+        return "No supported technology logos"
+
+    return (
+        '<table cellpadding="0" '
+        'cellspacing="5" border="0">'
+        '<tr>'
+        + "".join(cards) +
+        '</tr>'
+        '</table>'
+    )
 
 
 # -----------------------------------------
-# 8. Generate Full-Width HTML Table
+# 9. Generate Full-Width HTML Table
 # -----------------------------------------
 
 def generate_table(projects, clickable=True):
 
     lines = []
 
-    # Full-width table
     lines.append(
         '<table width="100%" '
         'cellpadding="12" '
@@ -269,7 +302,7 @@ def generate_table(projects, clickable=True):
         'border="0">'
     )
 
-    # Table header
+    # Table Header
     lines.append(
         '<thead>'
         '<tr bgcolor="#10172D">'
@@ -280,7 +313,7 @@ def generate_table(projects, clickable=True):
         'Description'
         '</th>'
         '<th width="35%" align="left">'
-        'Primary Languages'
+        'Technologies'
         '</th>'
         '</tr>'
         '</thead>'
@@ -326,14 +359,14 @@ def generate_table(projects, clickable=True):
 
             badges = language_badges(languages)
 
-            # Alternating row backgrounds
+            # Alternating Backgrounds
             row_background = (
                 "#17213A"
                 if index % 2 == 0
                 else "#1C2945"
             )
 
-            # Project name
+            # Project Name
             if clickable:
 
                 project_name = (
@@ -348,18 +381,22 @@ def generate_table(projects, clickable=True):
                     f'<strong>{name}</strong>'
                 )
 
-            # Table row
+            # Project Row
             lines.append(
                 f'<tr bgcolor="{row_background}">'
+
                 f'<td width="25%" valign="middle">'
                 f'{project_name}'
                 f'</td>'
+
                 f'<td width="40%" valign="middle">'
                 f'{description}'
                 f'</td>'
+
                 f'<td width="35%" valign="middle">'
                 f'{badges}'
                 f'</td>'
+
                 f'</tr>'
             )
 
@@ -371,7 +408,7 @@ def generate_table(projects, clickable=True):
 
 
 # -----------------------------------------
-# 9. Generate README Content
+# 10. Generate README Content
 # -----------------------------------------
 
 def generate_markdown(projects):
@@ -430,7 +467,7 @@ def generate_markdown(projects):
 
 
 # -----------------------------------------
-# 10. Main Program
+# 11. Main Program
 # -----------------------------------------
 
 if __name__ == "__main__":
