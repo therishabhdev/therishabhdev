@@ -1,3 +1,4 @@
+
 name: Update GitHub Profile Dashboard
 
 on:
@@ -13,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# Prevent multiple dashboard runs from competing.
+concurrency:
+  group: github-profile-dashboard
+  cancel-in-progress: false
+
 jobs:
   update-profile:
     runs-on: ubuntu-latest
@@ -20,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -87,16 +95,35 @@ jobs:
           readme.write_text(content, encoding="utf-8")
           PY
 
-      - name: Commit dashboard updates
+      - name: Commit and safely push dashboard updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add README.md most-used-languages.svg
 
-          if ! git diff --cached --quiet; then
-            git commit -m "Update GitHub profile dashboard"
-            git push
-          else
+          if git diff --cached --quiet; then
             echo "No dashboard changes detected."
+            exit 0
           fi
+
+          git commit -m "Update GitHub profile dashboard"
+
+          for attempt in 1 2 3; do
+            echo "Push attempt: $attempt"
+
+            git fetch origin main
+
+            git rebase origin/main
+
+            if git push origin HEAD:main; then
+              echo "Dashboard successfully updated."
+              exit 0
+            fi
+
+            echo "Push failed. Retrying..."
+            sleep 3
+          done
+
+          echo "Unable to push dashboard updates after 3 attempts."
+          exit 1
