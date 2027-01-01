@@ -1,4 +1,5 @@
-name: Update Technologies and Tools
+
+name: Update GitHub Profile Dashboard
 
 on:
   push:
@@ -14,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  update-tech-stack:
+  update-profile:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,37 +27,53 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Detect technologies
+      - name: Detect technologies and tools
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/detect_stack.py
 
-      - name: Update README
+      - name: Detect featured projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/detect_projects.py
+
+      - name: Update README dashboard
         run: |
           python - <<'PY'
           from pathlib import Path
 
           readme = Path("README.md")
-          detected = Path("detected_stack.md")
-
           content = readme.read_text(encoding="utf-8")
-          stack = detected.read_text(encoding="utf-8")
 
-          start = "<!-- TECH-STACK:START -->"
-          end = "<!-- TECH-STACK:END -->"
+          def replace_section(content, start, end, file_name):
+              generated = Path(file_name).read_text(encoding="utf-8")
 
-          if start not in content or end not in content:
-              raise SystemExit("Technology section markers not found.")
+              if start not in content or end not in content:
+                  raise SystemExit(f"Missing markers: {start} or {end}")
 
-          before, remaining = content.split(start, 1)
-          _, after = remaining.split(end, 1)
+              before, remaining = content.split(start, 1)
+              _, after = remaining.split(end, 1)
 
-          updated = before + start + "\n" + stack + "\n" + end + after
+              return before + start + "\n" + generated + "\n" + end + after
 
-          readme.write_text(updated, encoding="utf-8")
+          content = replace_section(
+              content,
+              "<!-- TECH-STACK:START -->",
+              "<!-- TECH-STACK:END -->",
+              "detected_stack.md"
+          )
+
+          content = replace_section(
+              content,
+              "<!-- FEATURED-PROJECTS:START -->",
+              "<!-- FEATURED-PROJECTS:END -->",
+              "detected_projects.md"
+          )
+
+          readme.write_text(content, encoding="utf-8")
           PY
 
-      - name: Commit updated README
+      - name: Commit dashboard updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,8 +81,8 @@ jobs:
           git add README.md
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update detected technologies and tools"
+            git commit -m "Update GitHub profile dashboard"
             git push
           else
-            echo "No changes to the technology dashboard."
+            echo "No dashboard changes detected."
           fi
