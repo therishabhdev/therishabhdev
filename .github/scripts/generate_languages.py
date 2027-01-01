@@ -102,9 +102,13 @@ def collect_languages():
 
                 languages = github_request(languages_url)
 
-                for language, size in languages.items():
+print(f"\nRepository: {repo['name']}")
 
-                    totals[language] += size
+for language, size in languages.items():
+
+    print(f"  {language}: {size} bytes")
+
+    totals[language] += size
 
             except (urllib.error.URLError, ValueError) as error:
 
