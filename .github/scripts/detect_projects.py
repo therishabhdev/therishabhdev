@@ -1,5 +1,6 @@
 
 import os
+import html
 import urllib.request
 import urllib.parse
 import json
@@ -38,6 +39,7 @@ projects = data.get("items", [])
 
 print(f"Detected {len(projects)} featured projects.")
 
+
 # Language badge colors
 language_colors = {
     "HTML": "E34F26",
@@ -57,6 +59,7 @@ language_colors = {
 }
 
 
+# Detect repository languages
 def get_project_languages(project):
 
     owner = project["owner"]["login"]
@@ -93,7 +96,7 @@ def get_project_languages(project):
         return []
 
 
-
+# Generate colorful language badge
 def create_language_badge(language):
 
     color = language_colors.get(language, "64748B")
@@ -104,66 +107,91 @@ def create_language_badge(language):
     )
 
     badge_url = (
-        f"https://img.shields.io/badge/"
+        "https://img.shields.io/badge/"
         f"{encoded_language}-{color}"
         "?style=flat-square"
     )
 
-    return f"![{language}]({badge_url})"
+    safe_language = html.escape(language, quote=True)
 
-
-
-# Generate Markdown table rows
-markdown_rows = []
-
-for project in projects:
-
-    name = project.get("name", "Untitled")
-
-    description = (
-        project.get("description")
-        or "No description provided"
+    return (
+        f'<img src="{badge_url}" '
+        f'alt="{safe_language}" />'
     )
 
-    description = description.replace("|", "-").replace("\n", " ")
 
-    project_url = project.get("html_url", "")
-
-    # Detect repository languages
-    languages = get_project_languages(project)
-
-    languages = languages[:3] or ["Other"]
-
-    # Create colorful language badges
-    language_badges = [
-        create_language_badge(language)
-        for language in languages
-    ]
-
-    # Create clickable project name
-    markdown_rows.append(
-        f"| [{name}]({project_url}) "
-        f"| {description} "
-        f"| {' '.join(language_badges)} |"
-    )
-
-    print(f"Project processed: {name}")
-
-
-# Generate Featured Projects Markdown
+# Generate full-width HTML Featured Projects table
 with open(OUTPUT_MD, "w", encoding="utf-8") as file:
 
-    file.write(
-        "| **Project** | **Description** | **Languages** |\n"
-        "|:---|:---|:---|\n"
-    )
+    file.write("""
+<table width="100%">
+<thead>
+<tr>
+<th width="25%" align="left">Project</th>
+<th width="40%" align="left">Description</th>
+<th width="35%" align="left">Languages</th>
+</tr>
+</thead>
+<tbody>
+""")
 
-    if markdown_rows:
-        file.write("\n".join(markdown_rows))
+    if projects:
+
+        for project in projects:
+
+            name = html.escape(
+                project.get("name", "Untitled")
+            )
+
+            description = html.escape(
+                project.get("description")
+                or "No description provided"
+            )
+
+            project_url = html.escape(
+                project.get("html_url", ""),
+                quote=True
+            )
+
+            # Detect repository languages
+            languages = get_project_languages(project)
+
+            # Display up to three languages
+            languages = languages[:3] or ["Other"]
+
+            # Generate language badges
+            badges = " ".join(
+                create_language_badge(language)
+                for language in languages
+            )
+
+            # Add clickable project row
+            file.write(
+                "<tr>"
+                f'<td><a href="{project_url}">'
+                f"<strong>{name}</strong></a></td>"
+                f"<td>{description}</td>"
+                f"<td>{badges}</td>"
+                "</tr>\n"
+            )
+
+            print(f"Project processed: {name}")
+
     else:
-        file.write(
-            "| No featured projects found | - | - |\n"
-        )
 
-print(f"Successfully detected {len(projects)} featured projects.")
-print(f"Generated {OUTPUT_MD}")
+        file.write("""
+<tr>
+<td colspan="3">No featured projects found yet.</td>
+</tr>
+""")
+
+    file.write("""
+</tbody>
+</table>
+""")
+
+
+print(
+    f"Successfully detected {len(projects)} featured projects."
+)
+print(f"Generated full-width {OUTPUT_MD}")
