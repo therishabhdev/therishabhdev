@@ -83,8 +83,9 @@ I believe in learning by building, solving problems, and improving every day.
 Here are some of my selected frontend development projects.
 
 <!-- FEATURED-PROJECTS:START -->
-![Featured Projects](./featured-projects.svg)
-
+| **Project** | **Description** | **Languages** |
+|:---|:---|:---|
+| [todo-list-app](https://github.com/therishabhdev/todo-list-app) | No description provided | ![JavaScript](https://img.shields.io/badge/?label=JavaScript&message=JavaScript&color=F7DF1E&style=flat-square) ![CSS](https://img.shields.io/badge/?label=CSS&message=CSS&color=1572B6&style=flat-square) ![HTML](https://img.shields.io/badge/?label=HTML&message=HTML&color=E34F26&style=flat-square) |
 <!-- FEATURED-PROJECTS:END -->
 
 
