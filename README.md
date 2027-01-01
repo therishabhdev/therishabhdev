@@ -34,7 +34,7 @@ I believe in learning by building, solving problems, and improving every day.
 
 ## 🛠️ Technologies & Tools
 
-<!-- TECH-STACK\:START -->
+<!-- TECH-STACK START -->
 
 ### Frontend Development
 
@@ -42,7 +42,7 @@ I believe in learning by building, solving problems, and improving every day.
 
 *Development tools will appear here automatically.*
 
-<!-- TECH-STACK\:END -->
+<!-- TECH-STACK END -->
 
 ---
 
@@ -50,11 +50,11 @@ I believe in learning by building, solving problems, and improving every day.
 
 Here are some of my selected frontend development projects.
 
-<!-- FEATURED-PROJECTS\:START -->
+<!-- FEATURED-PROJECTS START -->
 
 <div align="center">   <img src="./featured-projects.svg" width="100%" alt="Featured Projects and Explore Project Repositories" /> </div>
 
-<!-- FEATURED-PROJECTS\:END -->
+<!-- FEATURED-PROJECTS END -->
 
 ---
 
@@ -84,9 +84,9 @@ Here are some of my selected frontend development projects.
 
 ## ⏱️ Weekly Development Breakdown
 
-<!--START_SECTION\:waka-->
+<!--START_SECTION waka-->
 
-<!--END_SECTION\:waka-->
+<!--END_SECTION waka-->
 
 ---
 
@@ -94,11 +94,11 @@ Here are some of my selected frontend development projects.
 
 I plan to share technical articles, programming concepts, project experiences, and lessons from my developer journey here.
 
-<!-- BLOG-POST-LIST\:START -->
+<!-- BLOG-POST-LIST START -->
 
 - Blog articles coming soon!
 
-<!-- BLOG-POST-LIST\:END -->
+<!-- BLOG-POST-LIST END -->
 
 ---
 
@@ -133,7 +133,7 @@ I believe that becoming a developer is a continuous journey of learning, experim
 <p align="center">
 
 <a href="[https://github.com/therishabhdev](https://github.com/therishabhdev)">
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
+&#x20; <img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
 </a>
 
 </p>
