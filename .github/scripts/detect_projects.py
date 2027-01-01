@@ -60,7 +60,6 @@ def github_request(url):
     )
 
     try:
-
         with urllib.request.urlopen(
             request,
             timeout=30
@@ -71,28 +70,18 @@ def github_request(url):
             )
 
     except urllib.error.HTTPError as error:
-
         print(
             f"GitHub API error {error.code}: "
             f"{error.reason}"
         )
-
         raise
 
     except urllib.error.URLError as error:
-
-        print(
-            f"Network error: {error.reason}"
-        )
-
+        print(f"Network error: {error.reason}")
         raise
 
     except json.JSONDecodeError as error:
-
-        print(
-            f"Invalid GitHub API response: {error}"
-        )
-
+        print(f"Invalid GitHub API response: {error}")
         raise
 
 
@@ -121,14 +110,12 @@ def get_featured_projects():
     )
 
     try:
-
         data = github_request(url)
 
         projects = data.get("items", [])
 
         print(
-            f"Detected {len(projects)} "
-            "featured projects."
+            f"Detected {len(projects)} featured projects."
         )
 
         return projects
@@ -159,7 +146,6 @@ def get_project_languages(project):
     )
 
     try:
-
         data = github_request(url)
 
         languages = sorted(
@@ -180,8 +166,7 @@ def get_project_languages(project):
     ) as error:
 
         print(
-            f"Could not detect languages "
-            f"for {repo}: {error}"
+            f"Could not detect languages for {repo}: {error}"
         )
 
         return []
@@ -194,7 +179,6 @@ def get_project_languages(project):
 def prepare_projects(projects):
 
     for project in projects:
-
         project["_languages"] = (
             get_project_languages(project)
         )
@@ -209,11 +193,9 @@ def prepare_projects(projects):
 def shorten(value, limit):
 
     value = value or "No description provided"
-
     value = " ".join(value.split())
 
     if len(value) > limit:
-
         return value[:limit - 3] + "..."
 
     return value
@@ -226,8 +208,11 @@ def shorten(value, limit):
 def language_badges(languages):
 
     if not languages:
-
-        return "No languages detected"
+        return (
+            '<span style="color:#C4CEE2;">'
+            'No languages detected'
+            '</span>'
+        )
 
     cards = []
 
@@ -236,7 +221,6 @@ def language_badges(languages):
         logo_path = LANGUAGE_LOGOS.get(language)
 
         if not logo_path:
-
             continue
 
         logo_url = (
@@ -251,15 +235,19 @@ def language_badges(languages):
         )
 
         card = (
-            '<td bgcolor="#FFFFFF" '
-            'align="center" '
-            'valign="middle" '
-            'width="76" '
-            'height="76" '
-            'style="padding:7px;">'
+            '<span style="'
+            'display:inline-block;'
+            'background-color:#FFFFFF;'
+            'width:76px;'
+            'padding:8px 4px;'
+            'margin:3px;'
+            'text-align:center;'
+            'vertical-align:middle;'
+            'border-radius:6px;'
+            '">'
 
             f'<img src="{logo_url}" '
-            f'alt="{safe_language} logo" '
+            f'alt="{safe_language}" '
             'width="30" height="30" />'
 
             '<br/>'
@@ -268,27 +256,23 @@ def language_badges(languages):
             f'{safe_language}'
             '</font></strong>'
 
-            '</td>'
+            '</span>'
         )
 
         cards.append(card)
 
     if not cards:
+        return (
+            '<span style="color:#C4CEE2;">'
+            'No supported technology logos'
+            '</span>'
+        )
 
-        return "No supported technology logos"
-
-    return (
-        '<table cellpadding="0" '
-        'cellspacing="5" border="0">'
-        '<tr>'
-        + "".join(cards) +
-        '</tr>'
-        '</table>'
-    )
+    return "".join(cards)
 
 
 # -----------------------------------------
-# 9. Generate Full-Width HTML Table
+# 9. Generate Project Table
 # -----------------------------------------
 
 def generate_table(projects, clickable=True):
@@ -302,19 +286,13 @@ def generate_table(projects, clickable=True):
         'border="0">'
     )
 
-    # Table Header
+    # Header
     lines.append(
         '<thead>'
         '<tr bgcolor="#10172D">'
-        '<th width="25%" align="left">'
-        'Project'
-        '</th>'
-        '<th width="40%" align="left">'
-        'Description'
-        '</th>'
-        '<th width="35%" align="left">'
-        'Technologies'
-        '</th>'
+        '<th align="left" width="25%">Project</th>'
+        '<th align="left" width="40%">Description</th>'
+        '<th align="left" width="35%">Technologies</th>'
         '</tr>'
         '</thead>'
     )
@@ -341,10 +319,7 @@ def generate_table(projects, clickable=True):
             )
 
             description = html.escape(
-                shorten(
-                    project.get("description"),
-                    100
-                )
+                shorten(project.get("description"), 100)
             )
 
             repository_url = html.escape(
@@ -352,21 +327,16 @@ def generate_table(projects, clickable=True):
                 quote=True
             )
 
-            languages = project.get(
-                "_languages",
-                []
-            )
+            languages = project.get("_languages", [])
 
             badges = language_badges(languages)
 
-            # Alternating Backgrounds
             row_background = (
                 "#17213A"
                 if index % 2 == 0
                 else "#1C2945"
             )
 
-            # Project Name
             if clickable:
 
                 project_name = (
@@ -381,7 +351,6 @@ def generate_table(projects, clickable=True):
                     f'<strong>{name}</strong>'
                 )
 
-            # Project Row
             lines.append(
                 f'<tr bgcolor="{row_background}">'
 
@@ -401,7 +370,6 @@ def generate_table(projects, clickable=True):
             )
 
     lines.append("</tbody>")
-
     lines.append("</table>")
 
     return "\n".join(lines)
@@ -415,38 +383,22 @@ def generate_markdown(projects):
 
     lines = []
 
-    # Featured Projects
-    lines.append(
-        "### 🚀 Featured Projects"
-    )
-
+    lines.append("### 🚀 Featured Projects")
     lines.append("")
 
     lines.append(
-        generate_table(
-            projects,
-            clickable=False
-        )
+        generate_table(projects, clickable=False)
     )
 
     lines.append("")
-
     lines.append("---")
-
     lines.append("")
 
-    # Explore Project Repositories
-    lines.append(
-        "### 🔗 Explore Project Repositories"
-    )
-
+    lines.append("### 🔗 Explore Project Repositories")
     lines.append("")
 
     lines.append(
-        generate_table(
-            projects,
-            clickable=True
-        )
+        generate_table(projects, clickable=True)
     )
 
     lines.append("")
@@ -457,13 +409,9 @@ def generate_markdown(projects):
         encoding="utf-8"
     ) as file:
 
-        file.write(
-            "\n".join(lines)
-        )
+        file.write("\n".join(lines))
 
-    print(
-        f"Generated {OUTPUT_MD} successfully."
-    )
+    print(f"Generated {OUTPUT_MD} successfully.")
 
 
 # -----------------------------------------
@@ -472,9 +420,7 @@ def generate_markdown(projects):
 
 if __name__ == "__main__":
 
-    print(
-        "Detecting featured GitHub repositories..."
-    )
+    print("Detecting featured GitHub repositories...")
 
     projects = get_featured_projects()
 
