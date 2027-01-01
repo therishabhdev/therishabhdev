@@ -56,7 +56,11 @@ I believe in learning by building, solving problems, and improving every day.
 ## 🛠️ Technologies & Tools
 
 <!-- TECH-STACK:START -->
-*Technologies and tools will be detected automatically from my GitHub repositories.*
+### Frontend Development
+
+
+### Development Tools
+
 <!-- TECH-STACK:END -->
 
 ## 🚀 Featured Projects
