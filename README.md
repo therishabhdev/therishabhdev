@@ -78,17 +78,15 @@ I believe in learning by building, solving problems, and improving every day.
 
 
 
-
-
 ## 🚀 Featured Projects
 
 Here are some of my selected frontend development projects.
 
-\<div align="center">
-
-\<table>   \<thead>     \<tr>       \<th align="left">Project\</th>       \<th align="left">Description\</th>       \<th align="left">Primary Language\</th>     \</tr>   \</thead>   \<tbody>     \<tr>       \<td colspan="3" align="center">Your project entries will appear here.\</td>     \</tr>   \</tbody> \</table>
-
-\</div>
+<!-- FEATURED-PROJECTS:START -->
+| Project | Description | Primary Language |
+|---|---|---|
+| [todo-list-app](https://github.com/therishabhdev/todo-list-app) | No description | JavaScript |
+<!-- FEATURED-PROJECTS:END -->
 
 
 
