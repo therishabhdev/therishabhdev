@@ -1,101 +1,172 @@
 
 import os
+import json
 import html
 import urllib.request
 import urllib.parse
-import json
+import urllib.error
+
+# -----------------------------------------
+# 1. Configuration
+# -----------------------------------------
 
 USERNAME = "therishabhdev"
+
 OUTPUT_MD = "detected_projects.md"
 OUTPUT_SVG = "featured-projects.svg"
 
+BACKGROUND = "#10172D"
+BLUE = "#315BFF"
+PURPLE = "#8B5CF6"
+CYAN = "#22D3EE"
+WHITE = "#FFFFFF"
+MUTED = "#AAB8D4"
+
+PALETTE = [
+    BLUE,
+    PURPLE,
+    CYAN,
+    "#FFD43B",
+    "#F97316",
+    "#22C55E"
+]
+
 TOKEN = os.getenv("GITHUB_TOKEN")
 
-# Find public repositories with the featured topic
-query = f"user:{USERNAME} topic:featured is:public"
-
-params = urllib.parse.urlencode({
-    "q": query,
-    "sort": "updated",
-    "order": "desc",
-    "per_page": 100
-})
-
-url = f"https://api.github.com/search/repositories?{params}"
-
-headers = {
+HEADERS = {
     "Accept": "application/vnd.github+json",
     "User-Agent": USERNAME
 }
 
 if TOKEN:
-    headers["Authorization"] = f"Bearer {TOKEN}"
-
-request = urllib.request.Request(url, headers=headers)
-
-with urllib.request.urlopen(request) as response:
-    data = json.loads(response.read().decode("utf-8"))
-
-projects = data.get("items", [])
-
-print(f"Detected {len(projects)} featured projects.")
+    HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 
-# Programming language colors
-language_colors = {
-    "HTML": "#E34F26",
-    "CSS": "#1572B6",
-    "JavaScript": "#F7DF1E",
-    "TypeScript": "#3178C6",
-    "Python": "#3776AB",
-    "Java": "#ED8B00",
-    "PHP": "#777BB4",
-    "Ruby": "#CC342D",
-    "Go": "#00ADD8",
-    "Shell": "#89E051",
-    "Vue": "#41B883",
-    "Kotlin": "#7F52FF",
-    "Swift": "#F05138",
-    "Dart": "#0175C2"
-}
+# -----------------------------------------
+# 2. GitHub API Request
+# -----------------------------------------
 
+def github_request(url):
+
+    request = urllib.request.Request(
+        url,
+        headers=HEADERS
+    )
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+
+        return json.loads(
+            response.read().decode("utf-8")
+        )
+
+
+# -----------------------------------------
+# 3. Detect Featured Repositories
+# -----------------------------------------
+
+def get_featured_projects():
+
+    query = f"user:{USERNAME} topic:featured is:public"
+
+    params = urllib.parse.urlencode({
+        "q": query,
+        "sort": "updated",
+        "order": "desc",
+        "per_page": 100
+    })
+
+    url = (
+        "https://api.github.com/search/repositories?"
+        + params
+    )
+
+    try:
+
+        data = github_request(url)
+
+        projects = data.get("items", [])
+
+        print(
+            f"Detected {len(projects)} featured projects."
+        )
+
+        return projects
+
+    except (urllib.error.URLError, ValueError) as error:
+
+        raise RuntimeError(
+            f"Could not fetch featured projects: {error}"
+        ) from error
+
+
+# -----------------------------------------
+# 4. Detect Repository Languages
+# -----------------------------------------
 
 def get_project_languages(project):
 
     owner = project["owner"]["login"]
     repo = project["name"]
 
-    language_url = (
-        f"https://api.github.com/repos/{owner}/{repo}/languages"
-    )
-
-    request = urllib.request.Request(
-        language_url,
-        headers=headers
+    url = (
+        f"https://api.github.com/repos/"
+        f"{owner}/{repo}/languages"
     )
 
     try:
-        with urllib.request.urlopen(request) as response:
-            data = json.loads(
-                response.read().decode("utf-8")
-            )
+
+        data = github_request(url)
+
+        languages = sorted(
+            data.items(),
+            key=lambda item: item[1],
+            reverse=True
+        )
 
         return [
             language
-            for language, size in sorted(
-                data.items(),
-                key=lambda item: item[1],
-                reverse=True
-            )
+            for language, size in languages[:3]
         ]
 
-    except Exception as error:
-        print(f"Language detection failed for {repo}: {error}")
+    except (urllib.error.URLError, ValueError) as error:
+
+        print(
+            f"Could not detect languages for {repo}: {error}"
+        )
+
         return []
 
 
-def svg_text(x, y, value, size=15,
-             color="#111827", weight="400"):
+# -----------------------------------------
+# 5. Helper Functions
+# -----------------------------------------
+
+def shorten(value, limit):
+
+    value = value or "No description provided"
+
+    value = " ".join(value.split())
+
+    if len(value) > limit:
+
+        return value[:limit - 3] + "..."
+
+    return value
+
+
+def markdown_safe(value):
+
+    value = str(value or "")
+
+    return (
+        value
+        .replace("|", "\\|")
+        .replace("\n", " ")
+        .replace("\r", " ")
+    )
+
+
+def svg_text(x, y, value, size=16, color=WHITE, weight="400"):
 
     safe_value = html.escape(str(value))
 
@@ -104,203 +175,264 @@ def svg_text(x, y, value, size=15,
         f'font-family="Arial, sans-serif" '
         f'font-size="{size}" '
         f'fill="{color}" '
-        f'font-weight="{weight}">{safe_value}</text>'
+        f'font-weight="{weight}">'
+        f'{safe_value}</text>'
     )
 
 
-# Prepare project data
-project_data = []
+# -----------------------------------------
+# 6. Generate Featured Projects SVG
+# -----------------------------------------
 
-for project in projects:
+def generate_svg(projects):
 
-    name = project.get("name", "Untitled")
+    width = 1000
+    header_height = 85
+    row_height = 105
 
-    description = (
-        project.get("description")
-        or "No description provided"
+    height = max(
+        280,
+        header_height + len(projects) * row_height + 35
     )
 
-    languages = get_project_languages(project)[:3] or ["Other"]
-
-    project_data.append({
-        "name": name,
-        "description": description,
-        "url": project.get("html_url", ""),
-        "languages": languages
-    })
-
-    print(f"Processed project: {name}")
-
-
-# SVG table dimensions
-width = 1000
-header_height = 68
-row_height = 76
-padding = 20
-
-height = (
-    header_height
-    + max(len(project_data), 1) * row_height
-    + padding
-)
-
-parts = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" '
-    f'width="{width}" height="{height}" '
-    f'viewBox="0 0 {width} {height}">',
-
-    '<rect width="100%" height="100%" '
-    'rx="18" fill="#F1F5F9"/>',
-
-    # Navy header
-    '<rect x="10" y="10" width="980" '
-    'height="58" rx="12" fill="#10172D"/>',
-
-    svg_text(36, 47, "PROJECT", 16, "#FFFFFF", "700"),
-    svg_text(300, 47, "DESCRIPTION", 16, "#FFFFFF", "700"),
-    svg_text(680, 47, "LANGUAGES", 16, "#FFFFFF", "700")
-]
-
-
-if project_data:
-
-    for index, project in enumerate(project_data):
-
-        y = header_height + index * row_height
-
-        background = (
-            "#FFFFFF" if index % 2 == 0
-            else "#E8EDFF"
-        )
-
-        # Project row background
-        parts.append(
-            f'<rect x="10" y="{y}" width="980" '
-            f'height="68" rx="10" fill="{background}"/>'
-        )
-
-        # Project name
-        name = project["name"]
-
-        if len(name) > 25:
-            name = name[:22] + "..."
-
-        parts.append(
-            svg_text(
-                36, y + 40,
-                name, 15,
-                "#10172D", "700"
-            )
-        )
-
-        # Project description
-        description = project["description"]
-
-        if len(description) > 48:
-            description = description[:45] + "..."
-
-        parts.append(
-            svg_text(
-                300, y + 40,
-                description, 13,
-                "#475569"
-            )
-        )
-
-        # Language badges
-        badge_x = 680
-        badge_limit = 975
-
-        for language in project["languages"]:
-
-            badge_width = max(
-                65,
-                len(language) * 8 + 20
-            )
-
-            # Keep badges within the table
-            if badge_x + badge_width > badge_limit:
-                break
-
-            color = language_colors.get(
-                language, "#64748B"
-            )
-
-            text_color = (
-                "#111827"
-                if language == "JavaScript"
-                else "#FFFFFF"
-            )
-
-            parts.append(
-                f'<rect x="{badge_x}" y="{y + 17}" '
-                f'width="{badge_width}" height="34" '
-                f'rx="17" fill="{color}"/>'
-            )
-
-            parts.append(
-                f'<text x="{badge_x + badge_width / 2}" '
-                f'y="{y + 39}" '
-                f'text-anchor="middle" '
-                f'font-family="Arial, sans-serif" '
-                f'font-size="12" '
-                f'font-weight="700" '
-                f'fill="{text_color}">'
-                f'{html.escape(language)}</text>'
-            )
-
-            badge_x += badge_width + 8
-
-else:
+    parts = []
 
     parts.append(
-        svg_text(
-            36, 115,
-            "No featured projects found yet.",
-            18, "#64748B", "600"
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}">'
+    )
+
+    # Background
+    parts.append(
+        f'<rect width="100%" height="100%" '
+        f'rx="20" fill="{BACKGROUND}"/>'
+    )
+
+    # Border
+    parts.append(
+        f'<rect x="1" y="1" width="998" '
+        f'height="{height - 2}" rx="19" '
+        f'fill="none" stroke="#293653"/>'
+    )
+
+    # Heading
+    parts.append(
+        '<text x="35" y="48" '
+        'font-family="Arial, sans-serif" '
+        'font-size="27" font-weight="700" '
+        'fill="#FFFFFF">'
+        'Featured Projects'
+        '</text>'
+    )
+
+    parts.append(
+        f'<text x="35" y="72" '
+        f'font-family="Arial, sans-serif" '
+        f'font-size="12" fill="{MUTED}">'
+        'Selected repositories from GitHub'
+        '</text>'
+    )
+
+    if not projects:
+
+        parts.append(
+            '<text x="35" y="160" '
+            'font-family="Arial, sans-serif" '
+            'font-size="19" fill="#AAB8D4">'
+            'No featured projects found yet.'
+            '</text>'
         )
-    )
-
-
-parts.append("</svg>")
-
-
-# Generate the SVG image
-with open(OUTPUT_SVG, "w", encoding="utf-8") as file:
-    file.write("\n".join(parts))
-
-
-# Generate Markdown with clickable project links
-with open(OUTPUT_MD, "w", encoding="utf-8") as file:
-
-    file.write(
-        "![Featured Projects](./featured-projects.svg)\n\n"
-    )
-
-    file.write("### 🔗 Explore Project Repositories\n\n")
-
-    if project_data:
-
-        for project in project_data:
-
-            name = project["name"].replace("[", "\\[").replace("]", "\\]")
-            description = (
-                project["description"]
-                .replace("\n", " ")
-            )
-
-            project_url = project["url"]
-
-            file.write(
-                f"- **[{name}]({project_url})** "
-                f"— {description}\n"
-            )
 
     else:
 
-        file.write("No featured projects found yet.\n")
+        for index, project in enumerate(projects):
+
+            y = header_height + index * row_height
+
+            background = (
+                "#17213A"
+                if index % 2 == 0
+                else "#1C2945"
+            )
+
+            parts.append(
+                f'<rect x="20" y="{y}" '
+                f'width="960" height="90" '
+                f'rx="12" fill="{background}"/>'
+            )
+
+            name = shorten(
+                project.get("name"),
+                35
+            )
+
+            description = shorten(
+                project.get("description"),
+                85
+            )
+
+            languages = get_project_languages(project)
+
+            language_text = (
+                " • ".join(languages)
+                if languages
+                else "Other"
+            )
+
+            color = PALETTE[
+                index % len(PALETTE)
+            ]
+
+            # Project name
+            parts.append(
+                svg_text(
+                    42,
+                    y + 34,
+                    name,
+                    20,
+                    color,
+                    "700"
+                )
+            )
+
+            # Description
+            parts.append(
+                svg_text(
+                    42,
+                    y + 60,
+                    description,
+                    13,
+                    MUTED
+                )
+            )
+
+            # Languages
+            parts.append(
+                svg_text(
+                    42,
+                    y + 80,
+                    language_text,
+                    12,
+                    WHITE
+                )
+            )
+
+    parts.append("</svg>")
+
+    with open(
+        OUTPUT_SVG,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        file.write("\n".join(parts))
+
+    print(f"Generated {OUTPUT_SVG}")
 
 
-print(f"Successfully detected {len(project_data)} projects.")
-print(f"Generated {OUTPUT_SVG}")
-print(f"Generated {OUTPUT_MD}")
+# -----------------------------------------
+# 7. Generate Explore Project Repositories
+# -----------------------------------------
+
+def generate_markdown(projects):
+
+    lines = []
+
+    # Featured Projects image
+    lines.append(
+        "![Featured Projects](./featured-projects.svg)"
+    )
+
+    lines.append("")
+
+    # Explore heading
+    lines.append(
+        "### 🔗 Explore Project Repositories"
+    )
+
+    lines.append("")
+
+    if not projects:
+
+        lines.append(
+            "No featured projects yet. "
+            "Add the `featured` topic to a public repository "
+            "to display it here."
+        )
+
+    else:
+
+        # Dynamic table header
+        lines.append(
+            "| **Project** | **Description** | **Primary Languages** |"
+        )
+
+        lines.append(
+            "|---|---|---|"
+        )
+
+        for project in projects:
+
+            name = markdown_safe(
+                project.get("name", "Unnamed")
+            )
+
+            description = markdown_safe(
+                shorten(
+                    project.get("description"),
+                    90
+                )
+            )
+
+            repository_url = project.get(
+                "html_url",
+                ""
+            )
+
+            languages = get_project_languages(project)
+
+            language_text = (
+                ", ".join(languages)
+                if languages
+                else "Other"
+            )
+
+            language_text = markdown_safe(
+                language_text
+            )
+
+            lines.append(
+                f"| [{name}]({repository_url}) "
+                f"| {description} "
+                f"| {language_text} |"
+            )
+
+    lines.append("")
+
+    with open(
+        OUTPUT_MD,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        file.write("\n".join(lines))
+
+    print(f"Generated {OUTPUT_MD}")
+
+
+# -----------------------------------------
+# 8. Main Program
+# -----------------------------------------
+
+if __name__ == "__main__":
+
+    print("Detecting featured GitHub repositories...")
+
+    projects = get_featured_projects()
+
+    generate_svg(projects)
+
+    generate_markdown(projects)
+
+    print("\nFeatured projects dashboard updated successfully!")
