@@ -152,7 +152,7 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 <div align="center">
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=therishabhdev&layout=donut&theme=react&hide_border=true&langs_count=8)
+![Top Languages](https://github-stats-extended.vercel.app/api/top-langs/?username=therishabhdev&layout=donut&theme=react&hide_border=true&langs_count=8)
 
 </div>
 
