@@ -87,9 +87,7 @@ Here are some of my selected frontend development projects.
 
 ### 🔗 Explore Project Repositories
 
-| **Project** | **Description** | **Primary Languages** |
-|---|---|---|
-| [todo-list-app](https://github.com/therishabhdev/todo-list-app) | No description provided | JavaScript, CSS, HTML |
+No featured projects yet. Add the `featured` topic to a public repository to display it here.
 
 <!-- FEATURED-PROJECTS:END -->
 
