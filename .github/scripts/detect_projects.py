@@ -11,27 +11,18 @@ import urllib.error
 # -----------------------------------------
 
 USERNAME = "therishabhdev"
-
 OUTPUT_MD = "detected_projects.md"
-OUTPUT_SVG = "featured-projects.svg"
 
-BACKGROUND = "#10172D"
-BLUE = "#315BFF"
-PURPLE = "#8B5CF6"
-CYAN = "#22D3EE"
-WHITE = "#FFFFFF"
-MUTED = "#AAB8D4"
+TOKEN = os.getenv("GITHUB_TOKEN")
 
-PALETTE = [
-    BLUE,
-    PURPLE,
-    CYAN,
-    "#FFD43B",
-    "#F97316",
-    "#22C55E"
-]
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": USERNAME
+}
 
-# Language badge colors
+if TOKEN:
+    HEADERS["Authorization"] = f"Bearer {TOKEN}"
+
 LANGUAGE_COLORS = {
     "HTML": "E34F26",
     "CSS": "1572B6",
@@ -51,16 +42,6 @@ LANGUAGE_COLORS = {
     "Other": "8B8B8B"
 }
 
-TOKEN = os.getenv("GITHUB_TOKEN")
-
-HEADERS = {
-    "Accept": "application/vnd.github+json",
-    "User-Agent": USERNAME
-}
-
-if TOKEN:
-    HEADERS["Authorization"] = f"Bearer {TOKEN}"
-
 
 # -----------------------------------------
 # 2. GitHub API Request
@@ -73,8 +54,36 @@ def github_request(url):
         headers=HEADERS
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(
+            request,
+            timeout=30
+        ) as response:
+
+            return json.loads(
+                response.read().decode("utf-8")
+            )
+
+    except urllib.error.HTTPError as error:
+
+        print(
+            f"GitHub API error {error.code}: "
+            f"{error.reason}"
+        )
+
+        raise
+
+    except urllib.error.URLError as error:
+
+        print(f"Network error: {error.reason}")
+
+        raise
+
+    except json.JSONDecodeError as error:
+
+        print(f"Invalid GitHub API response: {error}")
+
+        raise
 
 
 # -----------------------------------------
@@ -83,7 +92,11 @@ def github_request(url):
 
 def get_featured_projects():
 
-    query = f"user:{USERNAME} topic:featured is:public"
+    query = (
+        f"user:{USERNAME} "
+        "topic:featured "
+        "is:public"
+    )
 
     params = urllib.parse.urlencode({
         "q": query,
@@ -98,15 +111,24 @@ def get_featured_projects():
     )
 
     try:
+
         data = github_request(url)
 
         projects = data.get("items", [])
 
-        print(f"Detected {len(projects)} featured projects.")
+        print(
+            f"Detected {len(projects)} "
+            "featured projects."
+        )
 
         return projects
 
-    except (urllib.error.URLError, ValueError) as error:
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        ValueError
+    ) as error:
+
         raise RuntimeError(
             f"Could not fetch featured projects: {error}"
         ) from error
@@ -127,6 +149,7 @@ def get_project_languages(project):
     )
 
     try:
+
         data = github_request(url)
 
         languages = sorted(
@@ -140,8 +163,17 @@ def get_project_languages(project):
             for language, size in languages[:3]
         ]
 
-    except (urllib.error.URLError, ValueError) as error:
-        print(f"Could not detect languages for {repo}: {error}")
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        ValueError
+    ) as error:
+
+        print(
+            f"Could not detect languages "
+            f"for {repo}: {error}"
+        )
+
         return []
 
 
@@ -152,7 +184,10 @@ def get_project_languages(project):
 def prepare_projects(projects):
 
     for project in projects:
-        project["_languages"] = get_project_languages(project)
+
+        project["_languages"] = (
+            get_project_languages(project)
+        )
 
     return projects
 
@@ -164,166 +199,34 @@ def prepare_projects(projects):
 def shorten(value, limit):
 
     value = value or "No description provided"
+
     value = " ".join(value.split())
 
     if len(value) > limit:
+
         return value[:limit - 3] + "..."
 
     return value
 
 
-def svg_text(x, y, value, size=16, color=WHITE, weight="400"):
-
-    safe_value = html.escape(str(value))
-
-    return (
-        f'<text x="{x}" y="{y}" '
-        f'font-family="Arial, sans-serif" '
-        f'font-size="{size}" '
-        f'fill="{color}" '
-        f'font-weight="{weight}">'
-        f'{safe_value}</text>'
-    )
-
-
 # -----------------------------------------
-# 7. Generate Featured Projects SVG
+# 7. Generate Language Badges
 # -----------------------------------------
 
-def generate_svg(projects):
+def language_badges(languages):
 
-    width = 1000
-    header_height = 85
-    row_height = 105
+    if not languages:
 
-    height = max(
-        280,
-        header_height + len(projects) * row_height + 35
-    )
-
-    parts = []
-
-    parts.append(
-        f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}">'
-    )
-
-    # Background
-    parts.append(
-        f'<rect width="100%" height="100%" '
-        f'rx="20" fill="{BACKGROUND}"/>'
-    )
-
-    # Border
-    parts.append(
-        f'<rect x="1" y="1" width="998" '
-        f'height="{height - 2}" rx="19" '
-        f'fill="none" stroke="#293653"/>'
-    )
-
-    # Heading
-    parts.append(
-        '<text x="35" y="48" '
-        'font-family="Arial, sans-serif" '
-        'font-size="27" font-weight="700" '
-        'fill="#FFFFFF">'
-        'Featured Projects'
-        '</text>'
-    )
-
-    parts.append(
-        f'<text x="35" y="72" '
-        f'font-family="Arial, sans-serif" '
-        f'font-size="12" fill="{MUTED}">'
-        'Selected repositories from GitHub'
-        '</text>'
-    )
-
-    if not projects:
-
-        parts.append(
-            '<text x="35" y="160" '
-            'font-family="Arial, sans-serif" '
-            'font-size="19" fill="#AAB8D4">'
-            'No featured projects found yet.'
-            '</text>'
-        )
-
-    else:
-
-        for index, project in enumerate(projects):
-
-            y = header_height + index * row_height
-
-            row_background = (
-                "#17213A"
-                if index % 2 == 0
-                else "#1C2945"
-            )
-
-            parts.append(
-                f'<rect x="20" y="{y}" '
-                f'width="960" height="90" '
-                f'rx="12" fill="{row_background}"/>'
-            )
-
-            name = shorten(project.get("name"), 35)
-            description = shorten(project.get("description"), 85)
-
-            languages = project.get("_languages", [])
-
-            language_text = (
-                " • ".join(languages)
-                if languages
-                else "Other"
-            )
-
-            color = PALETTE[index % len(PALETTE)]
-
-            # Project name
-            parts.append(
-                svg_text(
-                    42, y + 34, name, 20, color, "700"
-                )
-            )
-
-            # Description
-            parts.append(
-                svg_text(
-                    42, y + 60, description, 13, MUTED
-                )
-            )
-
-            # Languages
-            parts.append(
-                svg_text(
-                    42, y + 80, language_text, 12, WHITE
-                )
-            )
-
-    parts.append("</svg>")
-
-    with open(OUTPUT_SVG, "w", encoding="utf-8") as file:
-        file.write("\n".join(parts))
-
-    print(f"Generated {OUTPUT_SVG}")
-
-
-# -----------------------------------------
-# 8. Generate Colored Language Badges
-# -----------------------------------------
-
-def generate_language_badges(languages):
+        languages = ["Other"]
 
     badges = []
 
-    if not languages:
-        languages = ["Other"]
-
     for language in languages:
 
-        color = LANGUAGE_COLORS.get(language, "8B8B8B")
+        color = LANGUAGE_COLORS.get(
+            language,
+            "8B8B8B"
+        )
 
         encoded_language = urllib.parse.quote(
             language,
@@ -333,7 +236,7 @@ def generate_language_badges(languages):
         badge_url = (
             f"https://img.shields.io/badge/"
             f"{encoded_language}-{color}"
-            f"?style=for-the-badge"
+            "?style=for-the-badge"
         )
 
         badges.append(
@@ -346,57 +249,57 @@ def generate_language_badges(languages):
 
 
 # -----------------------------------------
-# 9. Generate Explore Project Repositories
+# 8. Generate Full-Width HTML Table
 # -----------------------------------------
 
-def generate_markdown(projects):
+def generate_table(projects, clickable=True):
 
     lines = []
 
-    # Featured Projects image
     lines.append(
-        "![Featured Projects](./featured-projects.svg)"
+        '<table width="100%" '
+        'cellpadding="12" '
+        'cellspacing="0" '
+        'border="0">'
     )
 
-    lines.append("")
-
-    # Explore heading
+    # Table header
     lines.append(
-        "### 🔗 Explore Project Repositories"
+        '<thead>'
+        '<tr bgcolor="#10172D">'
+        '<th align="left">Project</th>'
+        '<th align="left">Description</th>'
+        '<th align="left">Primary Languages</th>'
+        '</tr>'
+        '</thead>'
     )
 
-    lines.append("")
+    lines.append("<tbody>")
 
     if not projects:
 
         lines.append(
-            "No featured projects yet. "
-            "Add the `featured` topic to a public repository "
-            "to display it here."
+            '<tr bgcolor="#17213A">'
+            '<td colspan="3" align="center">'
+            'No featured projects yet. '
+            'Add the featured topic to a public repository.'
+            '</td>'
+            '</tr>'
         )
 
     else:
 
-        # HTML table
-        lines.append(
-            '<table width="100%" border="0" '
-            'cellpadding="12" cellspacing="0">'
-        )
-
-        # Table heading
-        lines.append(
-            '<tr bgcolor="#10172D">'
-            '<th align="left"><font color="#FFFFFF">Project</font></th>'
-            '<th align="left"><font color="#FFFFFF">Description</font></th>'
-            '<th align="left"><font color="#FFFFFF">Primary Languages</font></th>'
-            '</tr>'
-        )
-
         for index, project in enumerate(projects):
 
-            name = html.escape(project.get("name", "Unnamed"))
+            name = html.escape(
+                project.get("name", "Unnamed")
+            )
+
             description = html.escape(
-                shorten(project.get("description"), 90)
+                shorten(
+                    project.get("description"),
+                    100
+                )
             )
 
             repository_url = html.escape(
@@ -404,9 +307,12 @@ def generate_markdown(projects):
                 quote=True
             )
 
-            languages = project.get("_languages", [])
+            languages = project.get(
+                "_languages",
+                []
+            )
 
-            language_badges = generate_language_badges(languages)
+            badges = language_badges(languages)
 
             row_background = (
                 "#17213A"
@@ -414,30 +320,95 @@ def generate_markdown(projects):
                 else "#1C2945"
             )
 
+            if clickable:
+
+                project_name = (
+                    f'<a href="{repository_url}">'
+                    f'<strong>{name}</strong>'
+                    f'</a>'
+                )
+
+            else:
+
+                project_name = (
+                    f'<strong>{name}</strong>'
+                )
+
             lines.append(
                 f'<tr bgcolor="{row_background}">'
-                f'<td valign="middle">'
-                f'<a href="{repository_url}">'
-                f'<strong>{name}</strong>'
-                f'</a>'
+                f'<td width="25%" valign="middle">'
+                f'{project_name}'
                 f'</td>'
-                f'<td valign="middle">'
+                f'<td width="40%" valign="middle">'
                 f'{description}'
                 f'</td>'
-                f'<td valign="middle">'
-                f'{language_badges}'
+                f'<td width="35%" valign="middle">'
+                f'{badges}'
                 f'</td>'
                 f'</tr>'
             )
 
-        lines.append("</table>")
+    lines.append("</tbody>")
+
+    lines.append("</table>")
+
+    return "\n".join(lines)
+
+
+# -----------------------------------------
+# 9. Generate README Content
+# -----------------------------------------
+
+def generate_markdown(projects):
+
+    lines = []
+
+    # Featured Projects
+    lines.append("### 🚀 Featured Projects")
+    lines.append("")
+
+    lines.append(
+        generate_table(
+            projects,
+            clickable=False
+        )
+    )
 
     lines.append("")
 
-    with open(OUTPUT_MD, "w", encoding="utf-8") as file:
-        file.write("\n".join(lines))
+    lines.append("---")
 
-    print(f"Generated {OUTPUT_MD}")
+    lines.append("")
+
+    # Explore Project Repositories
+    lines.append(
+        "### 🔗 Explore Project Repositories"
+    )
+
+    lines.append("")
+
+    lines.append(
+        generate_table(
+            projects,
+            clickable=True
+        )
+    )
+
+    lines.append("")
+
+    with open(
+        OUTPUT_MD,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        file.write(
+            "\n".join(lines)
+        )
+
+    print(
+        f"Generated {OUTPUT_MD} successfully."
+    )
 
 
 # -----------------------------------------
@@ -446,15 +417,17 @@ def generate_markdown(projects):
 
 if __name__ == "__main__":
 
-    print("Detecting featured GitHub repositories...")
+    print(
+        "Detecting featured GitHub repositories..."
+    )
 
     projects = get_featured_projects()
 
-    # Fetch languages once per project
     projects = prepare_projects(projects)
-
-    generate_svg(projects)
 
     generate_markdown(projects)
 
-    print("\nFeatured projects dashboard updated successfully!")
+    print(
+        "\nFeatured Projects and Explore Project "
+        "Repositories updated successfully!"
+    )

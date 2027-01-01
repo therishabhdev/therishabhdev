@@ -1,4 +1,3 @@
-
 name: Update GitHub Profile Dashboard
 
 on:
@@ -93,7 +92,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add README.md featured-projects.svg most-used-languages.svg
+          git add README.md most-used-languages.svg
 
           if ! git diff --cached --quiet; then
             git commit -m "Update GitHub profile dashboard"
