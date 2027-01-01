@@ -12,7 +12,6 @@ import urllib.error
 
 USERNAME = "therishabhdev"
 OUTPUT_MD = "detected_projects.md"
-
 TOKEN = os.getenv("GITHUB_TOKEN")
 
 HEADERS = {
@@ -25,26 +24,90 @@ if TOKEN:
 
 
 # -----------------------------------------
-# 2. Technology Logo Configuration
+# 2. Technology Badge Configuration
 # -----------------------------------------
 
-LANGUAGE_LOGOS = {
-    "HTML": "html5/html5-original.svg",
-    "CSS": "css3/css3-original.svg",
-    "JavaScript": "javascript/javascript-original.svg",
-    "TypeScript": "typescript/typescript-original.svg",
-    "Python": "python/python-original.svg",
-    "Java": "java/java-original.svg",
-    "PHP": "php/php-original.svg",
-    "C": "c/c-original.svg",
-    "C++": "cplusplus/cplusplus-original.svg",
-    "C#": "csharp/csharp-original.svg",
-    "Shell": "bash/bash-original.svg",
-    "Go": "go/go-original.svg",
-    "Ruby": "ruby/ruby-original.svg",
-    "Rust": "rust/rust-original.svg",
-    "Kotlin": "kotlin/kotlin-original.svg",
-    "Swift": "swift/swift-original.svg"
+LANGUAGE_BADGES = {
+    "HTML": {
+        "slug": "html5",
+        "color": "E34F26",
+        "logo_color": "FFFFFF"
+    },
+    "CSS": {
+        "slug": "css3",
+        "color": "1572B6",
+        "logo_color": "FFFFFF"
+    },
+    "JavaScript": {
+        "slug": "javascript",
+        "color": "F7DF1E",
+        "logo_color": "000000"
+    },
+    "TypeScript": {
+        "slug": "typescript",
+        "color": "3178C6",
+        "logo_color": "FFFFFF"
+    },
+    "Python": {
+        "slug": "python",
+        "color": "3776AB",
+        "logo_color": "FFD43B"
+    },
+    "Java": {
+        "slug": "java",
+        "color": "007396",
+        "logo_color": "FFFFFF"
+    },
+    "PHP": {
+        "slug": "php",
+        "color": "777BB4",
+        "logo_color": "FFFFFF"
+    },
+    "C": {
+        "slug": "c",
+        "color": "A8B9CC",
+        "logo_color": "000000"
+    },
+    "C++": {
+        "slug": "cplusplus",
+        "color": "00599C",
+        "logo_color": "FFFFFF"
+    },
+    "C#": {
+        "slug": "csharp",
+        "color": "239120",
+        "logo_color": "FFFFFF"
+    },
+    "Shell": {
+        "slug": "gnubash",
+        "color": "4EAA25",
+        "logo_color": "FFFFFF"
+    },
+    "Go": {
+        "slug": "go",
+        "color": "00ADD8",
+        "logo_color": "000000"
+    },
+    "Ruby": {
+        "slug": "ruby",
+        "color": "CC342D",
+        "logo_color": "FFFFFF"
+    },
+    "Rust": {
+        "slug": "rust",
+        "color": "000000",
+        "logo_color": "FFFFFF"
+    },
+    "Kotlin": {
+        "slug": "kotlin",
+        "color": "7F52FF",
+        "logo_color": "FFFFFF"
+    },
+    "Swift": {
+        "slug": "swift",
+        "color": "F05138",
+        "logo_color": "FFFFFF"
+    }
 }
 
 
@@ -53,7 +116,6 @@ LANGUAGE_LOGOS = {
 # -----------------------------------------
 
 def github_request(url):
-
     request = urllib.request.Request(
         url,
         headers=HEADERS
@@ -71,8 +133,7 @@ def github_request(url):
 
     except urllib.error.HTTPError as error:
         print(
-            f"GitHub API error {error.code}: "
-            f"{error.reason}"
+            f"GitHub API error {error.code}: {error.reason}"
         )
         raise
 
@@ -86,16 +147,12 @@ def github_request(url):
 
 
 # -----------------------------------------
-# 4. Detect Featured Repositories
+# 4. Detect Featured Projects
 # -----------------------------------------
 
 def get_featured_projects():
 
-    query = (
-        f"user:{USERNAME} "
-        "topic:featured "
-        "is:public"
-    )
+    query = f"user:{USERNAME} topic:featured is:public"
 
     params = urllib.parse.urlencode({
         "q": query,
@@ -132,7 +189,7 @@ def get_featured_projects():
 
 
 # -----------------------------------------
-# 5. Detect Repository Languages
+# 5. Detect Project Languages
 # -----------------------------------------
 
 def get_project_languages(project):
@@ -179,6 +236,7 @@ def get_project_languages(project):
 def prepare_projects(projects):
 
     for project in projects:
+
         project["_languages"] = (
             get_project_languages(project)
         )
@@ -187,88 +245,76 @@ def prepare_projects(projects):
 
 
 # -----------------------------------------
-# 7. Helper Functions
+# 7. Description Formatting
 # -----------------------------------------
 
 def shorten(value, limit):
 
     value = value or "No description provided"
+
     value = " ".join(value.split())
 
     if len(value) > limit:
+
         return value[:limit - 3] + "..."
 
     return value
 
 
+def escape_markdown_table(value):
+
+    value = html.escape(str(value))
+
+    return (
+        value
+        .replace("|", "&#124;")
+        .replace("\n", " ")
+    )
+
+
 # -----------------------------------------
-# 8. Generate Technology Logo Cards
+# 8. Generate Technology Badges
 # -----------------------------------------
 
 def language_badges(languages):
 
     if not languages:
-        return (
-            '<span style="color:#C4CEE2;">'
-            'No languages detected'
-            '</span>'
-        )
 
-    cards = []
+        return "Not detected"
+
+    badges = []
 
     for language in languages:
 
-        logo_path = LANGUAGE_LOGOS.get(language)
+        config = LANGUAGE_BADGES.get(language)
 
-        if not logo_path:
+        if not config:
             continue
 
-        logo_url = (
-            "https://cdn.jsdelivr.net/gh/devicons/"
-            "devicon/icons/"
-            + logo_path
+        badge_url = (
+            "https://img.shields.io/badge/"
+            + urllib.parse.quote(language, safe="")
+            + "-"
+            + config["color"]
+            + "?"
+            + urllib.parse.urlencode({
+                "style": "for-the-badge",
+                "logo": config["slug"],
+                "logoColor": config["logo_color"]
+            })
         )
 
-        safe_language = html.escape(
-            language,
-            quote=True
+        badge = (
+            f"![{language} badge]({badge_url})"
         )
 
-        card = (
-            '<span style="'
-            'display:inline-block;'
-            'background-color:#FFFFFF;'
-            'width:76px;'
-            'padding:8px 4px;'
-            'margin:3px;'
-            'text-align:center;'
-            'vertical-align:middle;'
-            'border-radius:6px;'
-            '">'
+        badges.append(badge)
 
-            f'<img src="{logo_url}" '
-            f'alt="{safe_language}" '
-            'width="30" height="30" />'
+    if not badges:
 
-            '<br/>'
+        return "No supported technology badges"
 
-            f'<strong><font color="#17213A">'
-            f'{safe_language}'
-            '</font></strong>'
-
-            '</span>'
-        )
-
-        cards.append(card)
-
-    if not cards:
-        return (
-            '<span style="color:#C4CEE2;">'
-            'No supported technology logos'
-            '</span>'
-        )
-
-    return "".join(cards)
+    return " ".join(badges)
 
 
 # -----------------------------------------
@@ -280,97 +326,67 @@ def generate_table(projects, clickable=True):
     lines = []
 
     lines.append(
-        '<table width="100%" '
-        'cellpadding="12" '
-        'cellspacing="0" '
-        'border="0">'
+        "| Project | Description | Technologies |"
     )
 
-    # Header
     lines.append(
-        '<thead>'
-        '<tr bgcolor="#10172D">'
-        '<th align="left" width="25%">Project</th>'
-        '<th align="left" width="40%">Description</th>'
-        '<th align="left" width="35%">Technologies</th>'
-        '</tr>'
-        '</thead>'
+        "|:--|:--|:--|"
     )
-
-    lines.append("<tbody>")
 
     if not projects:
 
         lines.append(
-            '<tr bgcolor="#17213A">'
-            '<td colspan="3" align="center">'
-            'No featured projects yet. '
-            'Add the featured topic to a public repository.'
-            '</td>'
-            '</tr>'
+            "| No featured projects yet | "
+            "Add the `featured` topic to a public repository | - |"
         )
 
     else:
 
-        for index, project in enumerate(projects):
+        for project in projects:
 
-            name = html.escape(
+            name = escape_markdown_table(
                 project.get("name", "Unnamed")
             )
 
-            description = html.escape(
-                shorten(project.get("description"), 100)
+            description = escape_markdown_table(
+                shorten(
+                    project.get("description"),
+                    100
+                )
             )
 
-            repository_url = html.escape(
-                project.get("html_url", ""),
-                quote=True
+            repository_url = project.get(
+                "html_url",
+                ""
             )
 
-            languages = project.get("_languages", [])
+            languages = project.get(
+                "_languages",
+                []
+            )
 
             badges = language_badges(languages)
 
-            row_background = (
-                "#17213A"
-                if index % 2 == 0
-                else "#1C2945"
-            )
+            if clickable and repository_url:
 
-            if clickable:
+                safe_url = html.escape(
+                    repository_url,
+                    quote=True
+                )
 
                 project_name = (
-                    f'<a href="{repository_url}">'
-                    f'<strong>{name}</strong>'
-                    f'</a>'
+                    f"[**{name}**]({safe_url})"
                 )
 
             else:
 
-                project_name = (
-                    f'<strong>{name}</strong>'
-                )
+                project_name = f"**{name}**"
 
             lines.append(
-                f'<tr bgcolor="{row_background}">'
-
-                f'<td width="25%" valign="middle">'
-                f'{project_name}'
-                f'</td>'
-
-                f'<td width="40%" valign="middle">'
-                f'{description}'
-                f'</td>'
-
-                f'<td width="35%" valign="middle">'
-                f'{badges}'
-                f'</td>'
-
-                f'</tr>'
+                f"| {project_name} "
+                f"| {description} "
+                f"| {badges} |"
             )
-
-    lines.append("</tbody>")
-    lines.append("</table>")
 
     return "\n".join(lines)
 
@@ -387,7 +403,10 @@ def generate_markdown(projects):
     lines.append("")
 
     lines.append(
-        generate_table(projects, clickable=False)
+        generate_table(
+            projects,
+            clickable=False
+        )
     )
 
     lines.append("")
@@ -398,7 +417,10 @@ def generate_markdown(projects):
     lines.append("")
 
     lines.append(
-        generate_table(projects, clickable=True)
+        generate_table(
+            projects,
+            clickable=True
+        )
     )
 
     lines.append("")
@@ -411,16 +433,20 @@ def generate_markdown(projects):
 
         file.write("\n".join(lines))
 
-    print(f"Generated {OUTPUT_MD} successfully.")
+    print(
+        f"Generated {OUTPUT_MD} successfully."
+    )
 
 
 # -----------------------------------------
-# 11. Main Program
+# 11. Main Execution
 # -----------------------------------------
 
 if __name__ == "__main__":
 
-    print("Detecting featured GitHub repositories...")
+    print(
+        "Detecting featured GitHub repositories..."
+    )
 
     projects = get_featured_projects()
 
