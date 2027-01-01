@@ -157,7 +157,7 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 <p align="center">
   <img
     src="https://github-stats-extended.vercel.app/api/top-langs/?username=therishabhdev&layout=compact&theme=react&hide_border=true&langs_count=8"
-    width="750%"
+    width="450%"
     alt="Most Used Languages"
   />
 </p>
