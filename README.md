@@ -85,23 +85,17 @@ Here are some of my selected frontend development projects.
 <!-- FEATURED-PROJECTS:START -->
 ### 🚀 Featured Projects
 
-<table width="100%" cellpadding="12" cellspacing="0" border="0">
-<thead><tr bgcolor="#10172D"><th align="left" width="25%">Project</th><th align="left" width="40%">Description</th><th align="left" width="35%">Technologies</th></tr></thead>
-<tbody>
-<tr bgcolor="#17213A"><td width="25%" valign="middle"><strong>todo-list-app</strong></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="30" height="30" /><br/><strong><font color="#17213A">JavaScript</font></strong></span><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="30" height="30" /><br/><strong><font color="#17213A">CSS</font></strong></span><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" width="30" height="30" /><br/><strong><font color="#17213A">HTML</font></strong></span></td></tr>
-</tbody>
-</table>
+| Project | Description | Technologies |
+|:--|:--|:--|
+| **todo-list-app** | No description provided | ![JavaScript badge](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000) ![CSS badge](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=FFFFFF) ![HTML badge](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=FFFFFF) |
 
 ---
 
 ### 🔗 Explore Project Repositories
 
-<table width="100%" cellpadding="12" cellspacing="0" border="0">
-<thead><tr bgcolor="#10172D"><th align="left" width="25%">Project</th><th align="left" width="40%">Description</th><th align="left" width="35%">Technologies</th></tr></thead>
-<tbody>
-<tr bgcolor="#17213A"><td width="25%" valign="middle"><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="30" height="30" /><br/><strong><font color="#17213A">JavaScript</font></strong></span><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="30" height="30" /><br/><strong><font color="#17213A">CSS</font></strong></span><span style="display:inline-block;background-color:#FFFFFF;width:76px;padding:8px 4px;margin:3px;text-align:center;vertical-align:middle;border-radius:6px;"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" width="30" height="30" /><br/><strong><font color="#17213A">HTML</font></strong></span></td></tr>
-</tbody>
-</table>
+| Project | Description | Technologies |
+|:--|:--|:--|
+| [**todo-list-app**](https://github.com/therishabhdev/todo-list-app) | No description provided | ![JavaScript badge](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000) ![CSS badge](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=FFFFFF) ![HTML badge](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=FFFFFF) |
 
 <!-- FEATURED-PROJECTS:END -->
 
