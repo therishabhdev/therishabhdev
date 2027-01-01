@@ -83,20 +83,11 @@ I believe in learning by building, solving problems, and improving every day.
 Here are some of my selected frontend development projects.
 
 <!-- FEATURED-PROJECTS:START -->
+![Featured Projects](./featured-projects.svg)
 
-<table width="100%">
-<thead>
-<tr>
-<th width="25%" align="left">Project</th>
-<th width="40%" align="left">Description</th>
-<th width="35%" align="left">Languages</th>
-</tr>
-</thead>
-<tbody>
-<tr><td><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td>No description provided</td><td><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square" alt="JavaScript" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square" alt="CSS" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square" alt="HTML" /></td></tr>
+### 🔗 Explore Project Repositories
 
-</tbody>
-</table>
+- **[todo-list-app](https://github.com/therishabhdev/todo-list-app)** — No description provided
 
 <!-- FEATURED-PROJECTS:END -->
 
