@@ -1,0 +1,71 @@
+name: Update Technologies and Tools
+
+on:
+  push:
+    branches:
+      - main
+
+  schedule:
+    - cron: "0 */6 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tech-stack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Detect technologies
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/detect_stack.py
+
+      - name: Update README
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          readme = Path("README.md")
+          detected = Path("detected_stack.md")
+
+          content = readme.read_text(encoding="utf-8")
+          stack = detected.read_text(encoding="utf-8")
+
+          start = "<!-- TECH-STACK:START -->"
+          end = "<!-- TECH-STACK:END -->"
+
+          if start not in content or end not in content:
+              raise SystemExit("Technology section markers not found.")
+
+          before, remaining = content.split(start, 1)
+          _, after = remaining.split(end, 1)
+
+          updated = before + start + "\n" + stack + "\n" + end + after
+
+          readme.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update detected technologies and tools"
+            git push
+          else
+            echo "No changes to the technology dashboard."
+          fi
