@@ -58,6 +58,9 @@ I believe in learning by building, solving problems, and improving every day.
 <!-- TECH-STACK:START -->
 ### Frontend Development
 
+- CSS
+- HTML
+- JavaScript
 
 ### Development Tools
 
