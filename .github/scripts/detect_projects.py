@@ -55,6 +55,7 @@ def github_request(url):
     )
 
     try:
+
         with urllib.request.urlopen(
             request,
             timeout=30
@@ -75,13 +76,17 @@ def github_request(url):
 
     except urllib.error.URLError as error:
 
-        print(f"Network error: {error.reason}")
+        print(
+            f"Network error: {error.reason}"
+        )
 
         raise
 
     except json.JSONDecodeError as error:
 
-        print(f"Invalid GitHub API response: {error}")
+        print(
+            f"Invalid GitHub API response: {error}"
+        )
 
         raise
 
@@ -256,6 +261,7 @@ def generate_table(projects, clickable=True):
 
     lines = []
 
+    # Full-width table
     lines.append(
         '<table width="100%" '
         'cellpadding="12" '
@@ -267,9 +273,15 @@ def generate_table(projects, clickable=True):
     lines.append(
         '<thead>'
         '<tr bgcolor="#10172D">'
-        '<th align="left">Project</th>'
-        '<th align="left">Description</th>'
-        '<th align="left">Primary Languages</th>'
+        '<th width="25%" align="left">'
+        'Project'
+        '</th>'
+        '<th width="40%" align="left">'
+        'Description'
+        '</th>'
+        '<th width="35%" align="left">'
+        'Primary Languages'
+        '</th>'
         '</tr>'
         '</thead>'
     )
@@ -314,12 +326,14 @@ def generate_table(projects, clickable=True):
 
             badges = language_badges(languages)
 
+            # Alternating row backgrounds
             row_background = (
                 "#17213A"
                 if index % 2 == 0
                 else "#1C2945"
             )
 
+            # Project name
             if clickable:
 
                 project_name = (
@@ -334,6 +348,7 @@ def generate_table(projects, clickable=True):
                     f'<strong>{name}</strong>'
                 )
 
+            # Table row
             lines.append(
                 f'<tr bgcolor="{row_background}">'
                 f'<td width="25%" valign="middle">'
@@ -364,7 +379,10 @@ def generate_markdown(projects):
     lines = []
 
     # Featured Projects
-    lines.append("### 🚀 Featured Projects")
+    lines.append(
+        "### 🚀 Featured Projects"
+    )
+
     lines.append("")
 
     lines.append(
