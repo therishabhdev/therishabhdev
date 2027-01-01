@@ -102,13 +102,13 @@ def collect_languages():
 
                 languages = github_request(languages_url)
 
-print(f"\nRepository: {repo['name']}")
+                print(f"\nRepository: {repo['name']}")
 
-for language, size in languages.items():
+                for language, size in languages.items():
 
-    print(f"  {language}: {size} bytes")
+                    print(f"  {language}: {size} bytes")
 
-    totals[language] += size
+                    totals[language] += size
 
             except (urllib.error.URLError, ValueError) as error:
 
@@ -321,5 +321,3 @@ if __name__ == "__main__":
     create_svg(language_data)
 
     print("\nLanguage statistics updated successfully!")
-
-
