@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="172" viewBox="0 0 1000 172">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="164" viewBox="0 0 1000 164">
 <rect width="100%" height="100%" rx="18" fill="#F1F5F9"/>
 <rect x="10" y="10" width="980" height="58" rx="12" fill="#10172D"/>
-<text x="36" y="47" text-anchor="start" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">PROJECT</text>
-<text x="300" y="47" text-anchor="start" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">DESCRIPTION</text>
-<text x="680" y="47" text-anchor="start" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">LANGUAGES</text>
+<text x="36" y="47" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">PROJECT</text>
+<text x="300" y="47" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">DESCRIPTION</text>
+<text x="680" y="47" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF" font-weight="700">LANGUAGES</text>
 <rect x="10" y="68" width="980" height="68" rx="10" fill="#FFFFFF"/>
-<text x="36" y="108" text-anchor="start" font-family="Arial, sans-serif" font-size="15" fill="#10172D" font-weight="700">todo-list-app</text>
-<text x="300" y="108" text-anchor="start" font-family="Arial, sans-serif" font-size="13" fill="#475569" font-weight="400">No description provided</text>
+<text x="36" y="108" font-family="Arial, sans-serif" font-size="15" fill="#10172D" font-weight="700">todo-list-app</text>
+<text x="300" y="108" font-family="Arial, sans-serif" font-size="13" fill="#475569" font-weight="400">No description provided</text>
 <rect x="680" y="85" width="100" height="34" rx="17" fill="#F7DF1E"/>
-<text x="730.0" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#111827" font-weight="700">JavaScript</text>
+<text x="730.0" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">JavaScript</text>
 <rect x="788" y="85" width="65" height="34" rx="17" fill="#1572B6"/>
-<text x="820.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700">CSS</text>
+<text x="820.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">CSS</text>
 <rect x="861" y="85" width="65" height="34" rx="17" fill="#E34F26"/>
-<text x="893.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#FFFFFF" font-weight="700">HTML</text>
+<text x="893.5" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">HTML</text>
 </svg>
