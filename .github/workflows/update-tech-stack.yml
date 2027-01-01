@@ -1,4 +1,4 @@
-
+﻿
 name: Update GitHub Profile Dashboard
 
 on:
@@ -14,7 +14,6 @@ on:
 permissions:
   contents: write
 
-# Prevent multiple dashboard runs from competing.
 concurrency:
   group: github-profile-dashboard
   cancel-in-progress: false
@@ -24,32 +23,59 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      # 1. Checkout repository
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # 2. Set up Python in GitHub Actions
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
+      # 3. Validate Python script syntax
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile \
+            .github/scripts/detect_projects.py \
+            .github/scripts/detect_stack.py \
+            .github/scripts/generate_languages.py \
+            .github/scripts/generate_projects_svg.py \
+            .github/scripts/github_api.py \
+            .github/scripts/project_languages.py \
+            .github/scripts/svg_components.py
+
+      # 4. Detect technologies and tools
+
       - name: Detect technologies and tools
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/detect_stack.py
 
-      - name: Detect featured projects
+      # 5. Generate featured projects dashboard
+
+      - name: Generate featured projects dashboard
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/detect_projects.py
+
+      # 6. Generate most-used languages
 
       - name: Generate Most Used Languages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/generate_languages.py
 
+      # 7. Update README technology section
+
       - name: Update README dashboard
+        shell: bash
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -57,73 +83,55 @@ jobs:
           readme = Path("README.md")
           content = readme.read_text(encoding="utf-8")
 
-          def replace_section(content, start, end, file_name):
-              generated = Path(file_name).read_text(encoding="utf-8")
+          start = "<!-- TECH-STACK:START -->"
+          end = "<!-- TECH-STACK:END -->"
 
-              if start not in content or end not in content:
-                  raise SystemExit(
-                      f"Missing markers: {start} or {end}"
-                  )
+          generated_file = Path("detected_stack.md")
 
-              before, remaining = content.split(start, 1)
-              _, after = remaining.split(end, 1)
+          if not generated_file.exists():
+              raise SystemExit("detected_stack.md was not generated.")
 
-              return (
-                  before
-                  + start
-                  + "\n"
-                  + generated
-                  + "\n"
-                  + end
-                  + after
-              )
+          generated = generated_file.read_text(encoding="utf-8").strip()
 
-          content = replace_section(
-              content,
-              "<!-- TECH-STACK:START -->",
-              "<!-- TECH-STACK:END -->",
-              "detected_stack.md"
-          )
+          if start not in content or end not in content:
+              raise SystemExit("Technology markers are missing from README.md.")
 
-          content = replace_section(
-              content,
-              "<!-- FEATURED-PROJECTS:START -->",
-              "<!-- FEATURED-PROJECTS:END -->",
-              "detected_projects.md"
+          before, remaining = content.split(start, 1)
+          _, after = remaining.split(end, 1)
+
+          content = (
+              before
+              + start
+              + "\n\n"
+              + generated
+              + "\n\n"
+              + end
+              + after
           )
 
           readme.write_text(content, encoding="utf-8")
+
+          print("README technology section updated successfully.")
           PY
 
-      - name: Commit and safely push dashboard updates
+      # 8. Commit and safely push generated files
+
+      - name: Commit dashboard updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add README.md most-used-languages.svg
+          git add README.md
+          git add featured-projects.svg
+          git add most-used-languages.svg
 
-          if git diff --cached --quiet; then
-            echo "No dashboard changes detected."
-            exit 0
-          fi
-
-          git commit -m "Update GitHub profile dashboard"
-
-          for attempt in 1 2 3; do
-            echo "Push attempt: $attempt"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update GitHub profile dashboard"
 
             git fetch origin main
-
             git rebase origin/main
 
-            if git push origin HEAD:main; then
-              echo "Dashboard successfully updated."
-              exit 0
-            fi
-
-            echo "Push failed. Retrying..."
-            sleep 3
-          done
-
-          echo "Unable to push dashboard updates after 3 attempts."
-          exit 1
+            git push origin HEAD:main
+          else
+            echo "No dashboard changes detected."
+          fi

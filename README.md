@@ -1,141 +1,139 @@
 
+# Hi there 👋, I'm Rishabh
 
-<!-- therishabhdev/therishabhdev  is a ✨ \_special\_ ✨ repository because its \`README.md\` (this file) appears on your GitHub profile.  Here are some ideas to get you started:  - 🔭 I’m currently working on ... - 🌱 I’m currently learning ... - 👯 I’m looking to collaborate on ... - 🤔 I’m looking for help with ... - 💬 Ask me about ... - 📫 How to reach me: ... - 😄 Pronouns: ... - ⚡ Fun fact: ... -->
+### Frontend Developer | Building Projects | Learning Every Day
 
-<div align="center">
+Welcome to my GitHub profile!
 
-# Hi there, I'm Rishabh 👋
-
-### Aspiring Frontend Developer
-
-Building my developer journey one project at a time.
-
-I believe in learning by building, solving problems, and improving every day.
-
-</div>
+I enjoy building frontend projects, exploring modern web technologies, and continuously improving my development skills.
 
 ---
 
 ## 👨‍💻 About Me
 
-- 🌱 I'm currently learning frontend development.
-- 💻 I enjoy building projects and experimenting with code.
-- 🎯 My goal is to become a skilled and independent frontend developer.
-- 📚 I believe in consistent learning and practical implementation.
-- 🚀 I'm documenting my learning journey and projects here on GitHub.
+- 🌱 Exploring frontend development and modern web technologies.
+- 💻 Building practical projects to improve my skills.
+- 🚀 Learning by creating and experimenting.
+- 🎯 Focused on writing clean, maintainable code.
+- 📚 Always curious to learn something new.
+
+---
 
 ## 🎯 Current Focus
 
-- Strengthening HTML, CSS, and JavaScript fundamentals.
-- Learning React and modern frontend development.
-- Building practical projects.
-- Improving problem-solving and debugging skills.
-- Learning Git and GitHub workflows.
+- Frontend Development
+- JavaScript
+- React.js
+- Tailwind CSS
+- Responsive Web Design
+- Real-World Projects
+
+---
 
 ## 🛠️ Technologies & Tools
 
-<!-- TECH-STACK START -->
+<!-- TECH-STACK:START -->
 
-### Frontend Development
+Technology information will be automatically updated by GitHub Actions.
 
-### Development Tools
-
-*Development tools will appear here automatically.*
-
-<!-- TECH-STACK END -->
+<!-- TECH-STACK:END -->
 
 ---
 
-## 🚀 Featured Projects
+## 🚀 My Project Dashboard
 
-Here are some of my selected frontend development projects.
+Explore my projects and the technologies used to build them.
 
-<!-- FEATURED-PROJECTS START -->
-
-<div align="center">   <img src="./featured-projects.svg" width="100%" alt="Featured Projects and Explore Project Repositories" /> </div>
-
-<!-- FEATURED-PROJECTS END -->
-
----
-
-## 📈 GitHub Activity Graph
-
-<div align="center">
-
-<img src="[https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev&theme=react-dark&hide_border=true&area=true](https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev\&theme=react-dark\&hide_border=true\&area=true)" width="100%" alt="GitHub Activity Graph" />
-
-</div>
+<p align="center">
+  <img
+    src="./featured-projects.svg"
+    width="100%"
+    alt="GitHub Projects Dashboard"
+  />
+</p>
 
 ---
 
 ## 📊 GitHub Statistics
 
-<p align="center">   <img src="[https://github-stats-extended.vercel.app/api?username=therishabhdev&show_icons=true&theme=react&hide_border=true&rank_icon=github](https://github-stats-extended.vercel.app/api?username=therishabhdev\&show_icons=true\&theme=react\&hide_border=true\&rank_icon=github)" width="100%" alt="GitHub Statistics" /> </p>
+<p align="center">
+  <img
+    src="https://github-readme-stats.vercel.app/api?username=therishabhdev&show_icons=true&theme=tokyonight&hide_border=true"
+    height="180"
+    alt="GitHub Statistics"
+  />
+  <img
+    src="https://github-readme-stats.vercel.app/api/top-langs/?username=therishabhdev&layout=compact&theme=tokyonight&hide_border=true"
+    height="180"
+    alt="Most Used Languages"
+  />
+</p>
 
-<p align="center">   <img src="[https://streak-stats.demolab.com?user=therishabhdev&theme=react&hide_border=true](https://streak-stats.demolab.com?user=therishabhdev\&theme=react\&hide_border=true)" width="100%" alt="GitHub Streak" /> </p>
+---
+
+## 🔥 GitHub Streak
+
+<p align="center">
+  <img
+    src="https://streak-stats.demolab.com?user=therishabhdev&theme=tokyonight&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Streak"
+  />
+</p>
 
 ---
 
 ## 💻 Most Used Languages
 
-<p align="center">   <img     src="./most-used-languages.svg"     width="100%"     alt="Most Used Languages"   /> </p>
+<p align="center">
+  <img
+    src="./most-used-languages.svg"
+    width="100%"
+    alt="Most Used Programming Languages"
+  />
+</p>
 
 ---
 
-## ⏱️ Weekly Development Breakdown
+## 📈 Contribution Activity
 
-<!--START_SECTION waka-->
-
-<!--END_SECTION waka-->
-
----
-
-## 📝 Latest Blog Posts
-
-I plan to share technical articles, programming concepts, project experiences, and lessons from my developer journey here.
-
-<!-- BLOG-POST-LIST START -->
-
-- Blog articles coming soon!
-
-<!-- BLOG-POST-LIST END -->
+<p align="center">
+  <img
+    src="https://github-readme-activity-graph.vercel.app/graph?username=therishabhdev&theme=tokyo-night&hide_border=true"
+    width="100%"
+    alt="GitHub Contribution Activity"
+  />
+</p>
 
 ---
 
-## ✨ Beyond the Code
+## 🌟 My Development Philosophy
 
-I believe that becoming a developer is a continuous journey of learning, experimenting, building, and improving.
-
-### 🎯 My Goals
-
-- Become a skilled and independent frontend developer.
-- Build meaningful, real-world web applications.
-- Strengthen my programming fundamentals.
-- Improve problem-solving and debugging abilities.
-- Share my learning experiences with the developer community.
-
-### 💡 My Development Philosophy
-
-- Learn the concepts before writing the code.
-- Focus on understanding, not just copying.
-- Build projects to turn knowledge into practical skills.
-- Learn from mistakes and improve continuously.
-- Stay curious and keep experimenting.
-
-### 🌱 My Motto
-
-**Learn with curiosity. Build with purpose. Improve every day.**
+- Learn something new every day.
+- Build projects instead of only watching tutorials.
+- Understand the logic behind the code.
+- Focus on consistency and improvement.
+- Turn ideas into practical applications.
 
 ---
 
 ## 🤝 Connect With Me
 
-<p align="center">
-
-<a href="[https://github.com/therishabhdev](https://github.com/therishabhdev)">
-&#x20; <img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub" />
-</a>
-
+<p align="left">
+  <a href="https://github.com/therishabhdev">
+    <img
+      src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"
+      alt="GitHub"
+    />
+  </a>
 </p>
 
-I'm looking forward to connecting with fellow developers, learning from the community, and collaborating on meaningful projects.
+---
+
+<p align="center">
+  <b>Thanks for visiting my GitHub profile! 👋</b>
+</p>
+
+<p align="center">
+  Learn. Build. Improve. 🚀
+</p>
