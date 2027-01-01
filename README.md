@@ -128,14 +128,7 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 
 
----
 
----
----
-
----
-
----
 
 ## 📊 GitHub Statistics
 
