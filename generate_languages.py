@@ -1,0 +1,191 @@
+
+import json
+import os
+import urllib.request
+import urllib.error
+from collections import defaultdict
+from xml.sax.saxutils import escape
+
+USERNAME = "therishabhdev"
+OUTPUT_FILE = "most-used-languages.svg"
+
+# RishabhDev profile colours
+BACKGROUND = "#10172D"
+CARD = "#17213A"
+BLUE = "#315BFF"
+PURPLE = "#8B5CF6"
+CYAN = "#22D3EE"
+WHITE = "#FFFFFF"
+MUTED = "#AAB8D4"
+TRACK = "#293653"
+
+PALETTE = [
+    BLUE, PURPLE, CYAN, "#FFD43B",
+    "#F97316", "#22C55E", "#EC4899"
+]
+
+
+def github_request(url):
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "RishabhDev-Language-Stats"
+    }
+
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    request = urllib.request.Request(url, headers=headers)
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def collect_languages():
+    totals = defaultdict(int)
+
+    url = (
+        f"https://api.github.com/users/{USERNAME}/repos"
+        "?type=owner&per_page=100"
+    )
+
+    repos = github_request(url)
+
+    for repo in repos:
+        if repo.get("fork") or repo.get("archived"):
+            continue
+
+        languages_url = repo.get("languages_url")
+        if not languages_url:
+            continue
+
+        try:
+            languages = github_request(languages_url)
+
+            for language, size in languages.items():
+                totals[language] += size
+
+        except (urllib.error.URLError, ValueError) as error:
+            print(f"Could not read {repo['name']}: {error}")
+
+    return sorted(
+        totals.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+
+def create_svg(languages):
+    width = 900
+    height = 430
+
+    if not languages:
+        raise RuntimeError("No language data found in public repositories.")
+
+    total = sum(size for _, size in languages)
+    top_languages = languages[:6]
+
+    parts = []
+
+    parts.append(
+        f'<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}">'
+    )
+
+    parts.append("""
+    <defs>
+      <linearGradient id="heading" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#315BFF"/>
+        <stop offset="100%" stop-color="#22D3EE"/>
+      </linearGradient>
+      <clipPath id="barClip">
+        <rect x="55" y="174" width="790" height="18" rx="9"/>
+      </clipPath>
+    </defs>
+    """)
+
+    parts.append(
+        f'<rect width="{width}" height="{height}" rx="24" fill="{BACKGROUND}"/>'
+    )
+    parts.append(
+        f'<rect x="1" y="1" width="898" height="428" rx="23" '
+        f'fill="none" stroke="#263653"/>'
+    )
+
+    parts.append(
+        '<text x="55" y="58" fill="url(#heading)" '
+        'font-family="Arial, sans-serif" font-size="29" '
+        'font-weight="700">Most Used Languages</text>'
+    )
+
+    parts.append(
+        f'<text x="55" y="91" fill="{MUTED}" '
+        'font-family="Arial, sans-serif" font-size="13">'
+        'A breakdown of languages across my public repositories'
+        '</text>'
+    )
+
+    # Background track
+    parts.append(
+        f'<rect x="55" y="174" width="790" height="18" '
+        f'rx="9" fill="{TRACK}"/>'
+    )
+
+    # Proportional language bar
+    x = 55
+    parts.append('<g clip-path="url(#barClip)">')
+
+    for index, (language, size) in enumerate(top_languages):
+        percentage = size / total * 100
+        segment_width = 790 * percentage / 100
+        color = PALETTE[index % len(PALETTE)]
+
+        parts.append(
+            f'<rect x="{x:.2f}" y="174" width="{segment_width:.2f}" '
+            f'height="18" fill="{color}"/>'
+        )
+
+        x += segment_width
+
+    parts.append('</g>')
+
+    # Language details in two columns
+    positions = [
+        (55, 250), (470, 250),
+        (55, 315), (470, 315),
+        (55, 380), (470, 380)
+    ]
+
+    for index, (language, size) in enumerate(top_languages):
+        px, py = positions[index]
+        percentage = size / total * 100
+        color = PALETTE[index % len(PALETTE)]
+
+        parts.append(
+            f'<circle cx="{px + 9}" cy="{py - 5}" r="7" fill="{color}"/>'
+        )
+
+        parts.append(
+            f'<text x="{px + 27}" y="{py}" fill="{WHITE}" '
+            f'font-family="Arial, sans-serif" font-size="17" '
+            f'font-weight="600">{escape(language)}</text>'
+        )
+
+        parts.append(
+            f'<text x="{px + 27}" y="{py + 23}" fill="{MUTED}" '
+            f'font-family="Arial, sans-serif" font-size="14">'
+            f'{percentage:.2f}%</text>'
+        )
+
+    parts.append('</svg>')
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        file.write("\n".join(parts))
+
+    print(f"Generated {OUTPUT_FILE}")
+
+
+if __name__ == "__main__":
+    language_data = collect_languages()
+    create_svg(language_data)
