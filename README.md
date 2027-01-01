@@ -130,31 +130,34 @@ Here are some projects I am planning to build and showcase as I grow my frontend
 
 
 
+---
+
 ## 📊 GitHub Statistics
 
-<p align="center">   <img     src="[https://github-stats-extended.vercel.app/api?username=therishabhdev&show_icons=true&theme=react&hide_border=true&rank_icon=github](https://github-stats-extended.vercel.app/api?username=therishabhdev\&show_icons=true\&theme=react\&hide_border=true\&rank_icon=github)"     width="100%"     alt="GitHub Statistics"   /> </p>
+<p align="center">
+  <img src="https://github-stats-extended.vercel.app/api?username=therishabhdev&show_icons=true&theme=react&hide_border=true&rank_icon=github" width="100%" alt="GitHub Statistics" />
+</p>
 
-<p align="center">   <img     src="[https://streak-stats.demolab.com?user=therishabhdev&theme=react&hide_border=true](https://streak-stats.demolab.com?user=therishabhdev\&theme=react\&hide_border=true)"     width="100%"     alt="GitHub Streak"   /> </p>
-
-
-
-
----
-
-
-
-
-
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=therishabhdev&theme=react&hide_border=true" width="100%" alt="GitHub Streak" />
+</p>
 
 
 ---
+
+
+
+
+
+
+
 ---
 
 ## 💻 Most Used Languages
 
-<p align="center">   <img     src="[https://github-stats-extended.vercel.app/api/top-langs/?username=therishabhdev&layout=default&theme=react&hide_border=true&langs_count=8](https://github-stats-extended.vercel.app/api/top-langs/?username=therishabhdev\&layout=default\&theme=react\&hide_border=true\&langs_count=8)"     width="100%"     alt="Most Used Languages"   /> </p>
-
-
+<p align="center">
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=therishabhdev&layout=default&theme=react&hide_border=true&langs_count=8" width="100%" alt="Most Used Languages" />
+</p>
 
 
 
