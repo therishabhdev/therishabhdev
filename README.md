@@ -86,7 +86,7 @@ Here are some of my selected frontend development projects.
 ### 🚀 Featured Projects
 
 <table width="100%" cellpadding="12" cellspacing="0" border="0">
-<thead><tr bgcolor="#10172D"><th align="left">Project</th><th align="left">Description</th><th align="left">Primary Languages</th></tr></thead>
+<thead><tr bgcolor="#10172D"><th width="25%" align="left">Project</th><th width="40%" align="left">Description</th><th width="35%" align="left">Primary Languages</th></tr></thead>
 <tbody>
 <tr bgcolor="#17213A"><td width="25%" valign="middle"><strong>todo-list-app</strong></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
 </tbody>
@@ -97,7 +97,7 @@ Here are some of my selected frontend development projects.
 ### 🔗 Explore Project Repositories
 
 <table width="100%" cellpadding="12" cellspacing="0" border="0">
-<thead><tr bgcolor="#10172D"><th align="left">Project</th><th align="left">Description</th><th align="left">Primary Languages</th></tr></thead>
+<thead><tr bgcolor="#10172D"><th width="25%" align="left">Project</th><th width="40%" align="left">Description</th><th width="35%" align="left">Primary Languages</th></tr></thead>
 <tbody>
 <tr bgcolor="#17213A"><td width="25%" valign="middle"><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
 </tbody>
