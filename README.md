@@ -83,13 +83,24 @@ I believe in learning by building, solving problems, and improving every day.
 Here are some of my selected frontend development projects.
 
 <!-- FEATURED-PROJECTS:START -->
-![Featured Projects](./featured-projects.svg)
+### 🚀 Featured Projects
+
+<table width="100%" cellpadding="12" cellspacing="0" border="0">
+<thead><tr bgcolor="#10172D"><th align="left">Project</th><th align="left">Description</th><th align="left">Primary Languages</th></tr></thead>
+<tbody>
+<tr bgcolor="#17213A"><td width="25%" valign="middle"><strong>todo-list-app</strong></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
+</tbody>
+</table>
+
+---
 
 ### 🔗 Explore Project Repositories
 
-<table width="100%" border="0" cellpadding="12" cellspacing="0">
-<tr bgcolor="#10172D"><th align="left"><font color="#FFFFFF">Project</font></th><th align="left"><font color="#FFFFFF">Description</font></th><th align="left"><font color="#FFFFFF">Primary Languages</font></th></tr>
-<tr bgcolor="#17213A"><td valign="middle"><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td valign="middle">No description provided</td><td valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
+<table width="100%" cellpadding="12" cellspacing="0" border="0">
+<thead><tr bgcolor="#10172D"><th align="left">Project</th><th align="left">Description</th><th align="left">Primary Languages</th></tr></thead>
+<tbody>
+<tr bgcolor="#17213A"><td width="25%" valign="middle"><a href="https://github.com/therishabhdev/todo-list-app"><strong>todo-list-app</strong></a></td><td width="40%" valign="middle">No description provided</td><td width="35%" valign="middle"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge" alt="JavaScript" height="22" /> <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge" alt="CSS" height="22" /> <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge" alt="HTML" height="22" /></td></tr>
+</tbody>
 </table>
 
 <!-- FEATURED-PROJECTS:END -->
