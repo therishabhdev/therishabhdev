@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="522" viewBox="0 0 1000 522" role="img" aria-label="GitHub Projects Dashboard">
-<rect x="0" y="0" width="1000" height="522" rx="18" fill="#10172D" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="520" viewBox="0 0 1000 520" role="img" aria-label="GitHub Projects Dashboard">
+<rect x="0" y="0" width="1000" height="520" rx="18" fill="#10172D" stroke="none" />
 <text x="40" y="52" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" fill="#FFFFFF">MY PROJECT DASHBOARD</text>
 <text x="40" y="80" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#C4CEE2">Building, learning and improving through real projects.</text>
 <rect x="810" y="32" width="150" height="34" rx="17" fill="#23365F" stroke="none" />
 <text x="885" y="54" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">1 REPOSITORIES</text>
-<text x="40" y="125" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">FEATURED PROJECTS (1)</text>
+<text x="40" y="125" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">FEATURED PROJECTS (0)</text>
 <text x="40" y="148" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#C4CEE2">Selected projects from my repositories</text>
-<rect x="40" y="168" width="920" height="96" rx="12" fill="#17213A" stroke="#34415F" /><a href="https://github.com/therishabhdev/todo-list-app" target="_blank"><text x="64" y="203" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#FFFFFF">todo-list-app</text></a><text x="64" y="233" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#C4CEE2">No description provided</text><text x="650" y="190" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#C4CEE2">TECHNOLOGIES</text><rect x="650" y="195" width="96" height="64" rx="9" fill="#FFFFFF" stroke="none" /><image href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" x="684" y="201" width="28" height="28" preserveAspectRatio="xMidYMid meet" /><text x="698.0" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#17213A">JavaScript</text><rect x="752" y="195" width="96" height="64" rx="9" fill="#FFFFFF" stroke="none" /><image href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" x="786" y="201" width="28" height="28" preserveAspectRatio="xMidYMid meet" /><text x="800.0" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#17213A">CSS</text><rect x="854" y="195" width="96" height="64" rx="9" fill="#FFFFFF" stroke="none" /><image href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" x="888" y="201" width="28" height="28" preserveAspectRatio="xMidYMid meet" /><text x="902.0" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#17213A">HTML</text>
-<line x1="40" y1="320" x2="960" y2="320" stroke="#34415F" stroke-width="1" />
-<text x="40" y="355" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">EXPLORE PROJECT REPOSITORIES (1)</text>
-<text x="40" y="376" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#C4CEE2">Browse all my eligible public repositories on GitHub.</text>
-<a href="https://github.com/therishabhdev/todo-list-app" target="_blank"><text x="55" y="405" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFFFFF">&#8226; todo-list-app</text></a>
-<text x="40" y="502" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#C4CEE2">RishabhDev  |  Learn. Build. Improve.</text>
+<rect x="40" y="168" width="920" height="70" rx="12" fill="#17213A" stroke="#34415F" />
+<text x="65" y="209" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#C4CEE2">No featured projects found. Add the featured topic to a public repository.</text>
+<line x1="40" y1="318" x2="960" y2="318" stroke="#34415F" stroke-width="1" />
+<text x="40" y="353" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">EXPLORE PROJECT REPOSITORIES (1)</text>
+<text x="40" y="374" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#C4CEE2">Browse all my eligible public repositories on GitHub.</text>
+<a href="https://github.com/therishabhdev/todo-list-app" target="_blank"><text x="55" y="403" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFFFFF">&#8226; todo-list-app</text></a>
+<text x="40" y="500" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#C4CEE2">RishabhDev  |  Learn. Build. Improve.</text>
 </svg>
